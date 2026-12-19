@@ -12,7 +12,6 @@ export type Project = {
   problem_statement: string
   solution: string
   architecture: ArchPart[]
-  my_contribution: string
   features: string[]
   workflow: string[]
   technologies: string[]

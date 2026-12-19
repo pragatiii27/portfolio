@@ -5,7 +5,7 @@ import { getById, listAll, saveProject, uploadImage } from '../../lib/projects'
 import { CATEGORIES, type Project, type Screenshot } from '../../lib/types'
 import { useToast } from './ui'
 
-const EMPTY: Omit<Project, 'id'> = { title: '', slug: '', tagline: '', description: '', problem_statement: '', solution: '', architecture: [], deploy_note: '', my_contribution: '', features: [], workflow: [], technologies: [], category: 'AI platform', thumbnail_url: null, screenshots: [], github_url: null, live_demo_url: null, accent_color: '#8FA8FF', featured: false, published: false, display_order: 0 }
+const EMPTY: Omit<Project, 'id'> = { title: '', slug: '', tagline: '', description: '', problem_statement: '', solution: '', architecture: [], deploy_note: '', features: [], workflow: [], technologies: [], category: 'AI platform', thumbnail_url: null, screenshots: [], github_url: null, live_demo_url: null, accent_color: '#8FA8FF', featured: false, published: false, display_order: 0 }
 const ACCENTS = ['#8FA8FF', '#A99BEF', '#86C9BB', '#C9CDD8', '#9CC3E6', '#B7A8C9']
 const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60)
 const lines = (s: string) => s.split('\n').map(x => x.trim()).filter(Boolean)

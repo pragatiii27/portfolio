@@ -9,7 +9,7 @@
  */
 import type { Project } from '../lib/types'
 
-type Draft = Omit<Project, 'id' | 'published' | 'display_order' | 'my_contribution'> & { my_contribution?: string }
+type Draft = Omit<Project, 'id' | 'published' | 'display_order'>
 
 const shots = (slug: string, alts: string[]) => alts.map((alt, i) => ({ url: `/projects/${slug}/${i + 1}.webp`, alt }))
 
@@ -261,7 +261,6 @@ const PROJECTS: Draft[] = [
 ]
 
 export const SEED: Project[] = PROJECTS.map((p, i) => ({
-  my_contribution: '',
   ...p,
   id: `seed-${i + 1}`,
   published: true,
