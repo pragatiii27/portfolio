@@ -8,7 +8,7 @@ export default function Hero() {
   const { me: ME } = useSite()
   const ref = useRef<HTMLElement>(null)
   useEffect(() => startHero(ref.current!), [])
-  const [first, ...rest] = ME.name.split(' ')
+  const [first, ...rest] = (ME.short || ME.name).split(' ')
   return (
     <section className="hero" ref={ref} id="home" aria-label="Introduction">
       <canvas aria-hidden="true" />

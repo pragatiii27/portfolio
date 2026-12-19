@@ -32,7 +32,7 @@ export function startHero(root: HTMLElement): () => void {
       const x = Math.random() * QW | 0, y = Math.random() * q.height | 0, l = lum(x, y)
       // edges (face, hair, shoulders) get extra dots so the outline reads sharply
       const e = Math.min(1, (Math.abs(l - lum(x + 2, y)) + Math.abs(l - lum(x, y + 2))) * 3)
-      if (Math.random() < Math.max(Math.pow(l, 1.05) * 0.9, e * 0.85)) T.push([ox + (x + Math.random()) * k, oy + (y + Math.random()) * k, l, e, ox + x * k > mid ? 1 : 0])
+      if (Math.random() < Math.max(Math.pow(l, 1.05) * 0.9, e * 0.85)) T.push([ox + (x + Math.random()) * k, oy + (y + Math.random()) * k, l, e, ox + x * k > mid && Math.min(lum(x + 3, y), lum(x + 5, y)) < 0.07 ? 1 : 0])
     }
     return T
   }
@@ -66,8 +66,8 @@ export function startHero(root: HTMLElement): () => void {
       const X = p.x * dpr | 0, Y = p.y * dpr | 0
       if (X < 0 || Y < 0 || X >= W2 || Y >= H2) continue
       // brighter areas get bigger dots; the right-hand edge catches a soft blue rim light
-      const rim = p.rim && p.e > 0.28, r = rim ? 170 : 255, g = rim ? 192 : 255, a0 = 70 + p.l * 150 + p.e * 60
-      const n = p.l > 0.62 && X + 1 < W2 && Y + 1 < H2 ? 2 : 1
+      const rim = p.rim && p.e > 0.2, r = rim ? 160 : 255, g = rim ? 184 : 255, a0 = 55 + p.l * 125 + p.e * 55
+      const n = p.l > 0.8 && X + 1 < W2 && Y + 1 < H2 ? 2 : 1
       for (let oy2 = 0; oy2 < n; oy2++) for (let ox2 = 0; ox2 < n; ox2++) {
         const i = ((Y + oy2) * W2 + X + ox2) * 4, a = d8[i + 3] + a0
         d8[i] = r; d8[i + 1] = g; d8[i + 2] = 255; d8[i + 3] = a > 255 ? 255 : a
