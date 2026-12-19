@@ -12,6 +12,10 @@ export function startHero(root: HTMLElement): () => void {
   const cx = cv.getContext('2d')!
   type P = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; l: number; e: number; rim: boolean }
   let w = 0, h = 0, dpr = 1, N = 0, P: P[] = [], rain = 0, img: ImageData, buf: Uint32Array
+  // a few hundred soft coloured specks drifting across the whole hero, behind everything
+  type S = { x: number; y: number; vx: number; vy: number; c: number; z: number }
+  const TINT = [[143, 168, 255], [124, 207, 196], [196, 168, 245]]
+  let SP: S[] = []
   const mouse = { x: -9e3, y: -9e3 }
   let tl: gsap.core.Timeline | null = null, raf = 0, visible = true, alive = true
 
@@ -45,6 +49,7 @@ export function startHero(root: HTMLElement): () => void {
     cv.width = w * dpr | 0; cv.height = h * dpr | 0
     img = cx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer)
     N = w < 720 ? 22000 : 70000; retarget()
+    SP = Array.from({ length: w < 720 ? 120 : 320 }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.25, vy: -0.08 - Math.random() * 0.25, c: Math.random() * 3 | 0, z: 0.4 + Math.random() * 0.6 }))
   }
 
   let last = performance.now(); const t0 = last
@@ -65,6 +70,17 @@ export function startHero(root: HTMLElement): () => void {
       if (X < 0 || Y < 0 || X >= W2 || Y >= H2) continue
       const i = (Y * W2 + X) * 4, a = d8[i + 3] + 70 + p.l * 150
       d8[i] = d8[i + 1] = d8[i + 2] = 255; d8[i + 3] = a > 255 ? 255 : a
+    }
+    for (const s of SP) {
+      const dx = s.x - mouse.x, dy = s.y - mouse.y, q = dx * dx + dy * dy
+      if (q < 30000) { const f = (30000 - q) / 30000 * 0.6, m = Math.sqrt(q) + 0.1; s.vx += dx / m * f * 0.2; s.vy += dy / m * f * 0.2 }
+      s.vx *= 0.985; s.vy = s.vy * 0.985 - 0.004
+      s.x += s.vx * dt * s.z; s.y += s.vy * dt * s.z
+      if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w } if (s.x < -4) s.x = w + 4; if (s.x > w + 4) s.x = -4
+      const X = s.x * dpr | 0, Y = s.y * dpr | 0
+      if (X < 0 || Y < 0 || X + 1 >= W2 || Y + 1 >= H2) continue
+      const [r, g, b] = TINT[s.c], a = 60 + s.z * 120 + Math.sin(t * 1.3 + s.x) * 30
+      for (let j = 0; j < 4; j++) { const i = ((Y + (j >> 1)) * W2 + X + (j & 1)) * 4; if (d8[i + 3] < a) { d8[i] = r; d8[i + 1] = g; d8[i + 2] = b; d8[i + 3] = a } }
     }
     cx.putImageData(img, 0, 0)
   }
@@ -101,7 +117,7 @@ export function startHero(root: HTMLElement): () => void {
   const skip = () => { if (tl && tl.isActive()) { tl.progress(1); P.forEach(p => { p.x = p.tx; p.y = p.ty }) } }
 
   // ---------- input
-  const move = (e: PointerEvent) => { const r = root.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; W.style.setProperty('--sy', (mouse.y / h * 30 - 15) + '%') }
+  const move = (e: PointerEvent) => { const r = root.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; root.style.setProperty('--mx', (mouse.x / w - 0.5).toFixed(3)); root.style.setProperty('--my', (mouse.y / h - 0.5).toFixed(3)); W.style.setProperty('--sy', (mouse.y / h * 30 - 15) + '%') }
   const leave = () => { mouse.x = mouse.y = -9e3 }
   const down = (e: PointerEvent) => {
     if ((e.target as Element).closest('a,button')) return
