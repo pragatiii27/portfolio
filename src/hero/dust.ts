@@ -49,7 +49,8 @@ export function startHero(root: HTMLElement): () => void {
     dpr = Math.min(devicePixelRatio, 1.5); w = root.clientWidth; h = root.clientHeight
     cv.width = w * dpr | 0; cv.height = h * dpr | 0
     img = cx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer)
-    N = w < 720 ? 22000 : 70000; retarget()
+    // the photo is drawn by the dither veil now; the canvas only keeps the ambient specks and the cursor trail
+    N = 0; retarget()
     SP = Array.from({ length: w < 720 ? 120 : 320 }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.25, vy: -0.08 - Math.random() * 0.25, c: Math.random() * 3 | 0, z: 0.4 + Math.random() * 0.6 }))
   }
 

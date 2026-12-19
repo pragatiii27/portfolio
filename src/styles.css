@@ -242,3 +242,9 @@ a.cbtn:hover{border-color:var(--coral);color:#fff}
 
 /* hero: very faint square grid */
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:36px 36px;background-position:center;-webkit-mask:radial-gradient(120% 90% at 50% 40%,#000 30%,transparent 85%);mask:radial-gradient(120% 90% at 50% 40%,#000 30%,transparent 85%)}
+
+/* hero: dithered photo that the cursor reveals in colour */
+.hero canvas{pointer-events:none;z-index:1}
+.hero-veil{position:absolute;right:0;top:0;bottom:0;width:52%;opacity:0;transition:opacity 1.2s .2s}
+body.intro-done .hero-veil{opacity:1}
+@media(max-width:900px){.hero-veil{left:0;width:auto;bottom:auto;height:58%}}
