@@ -17,6 +17,8 @@ export type Project = {
   technologies: string[]
   category: string
   thumbnail_url: string | null
+  /** Short muted loop shown on the card and the project page (MP4 or WebM). */
+  video_url: string | null
   screenshots: Screenshot[]
   github_url: string | null
   live_demo_url: string | null

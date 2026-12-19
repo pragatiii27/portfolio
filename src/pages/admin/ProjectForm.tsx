@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ProjectArt from '../../components/ProjectArt'
-import { getById, listAll, saveProject, uploadImage } from '../../lib/projects'
+import { getById, listAll, saveProject, uploadImage, uploadVideo } from '../../lib/projects'
 import { CATEGORIES, type Project, type Screenshot } from '../../lib/types'
 import { useToast } from './ui'
 
-const EMPTY: Omit<Project, 'id'> = { title: '', slug: '', tagline: '', description: '', problem_statement: '', solution: '', architecture: [], deploy_note: '', features: [], workflow: [], technologies: [], category: 'AI platform', thumbnail_url: null, screenshots: [], github_url: null, live_demo_url: null, accent_color: '#8FA8FF', featured: false, published: false, display_order: 0 }
+const EMPTY: Omit<Project, 'id'> = { title: '', slug: '', tagline: '', description: '', problem_statement: '', solution: '', architecture: [], deploy_note: '', features: [], workflow: [], technologies: [], category: 'AI platform', thumbnail_url: null, video_url: null, screenshots: [], github_url: null, live_demo_url: null, accent_color: '#8FA8FF', featured: false, published: false, display_order: 0 }
 const ACCENTS = ['#8FA8FF', '#A99BEF', '#86C9BB', '#C9CDD8', '#9CC3E6', '#B7A8C9']
 const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60)
 const lines = (s: string) => s.split('\n').map(x => x.trim()).filter(Boolean)
@@ -18,7 +18,7 @@ export default function ProjectForm() {
   const [slugTouched, setSlugTouched] = useState(!!id)
   const [errs, setErrs] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(''), [toast, say] = useToast()
-  const thumbIn = useRef<HTMLInputElement>(null), shotIn = useRef<HTMLInputElement>(null)
+  const thumbIn = useRef<HTMLInputElement>(null), shotIn = useRef<HTMLInputElement>(null), vidIn = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (id) getById(id).then(p => { if (!p) return say('Project not found', true); const { id: _, created_at, updated_at, ...rest } = p; void _; void created_at; void updated_at; setF(rest); setFeat(p.features.join('\n')); setFlow(p.workflow.join('\n')); setArch(p.architecture.map(a => `${a.layer}: ${a.detail}`).join('\n')) }).catch(e => say(e.message, true))
@@ -37,6 +37,13 @@ export default function ProjectForm() {
       else { const urls = await Promise.all([...files].map(x => uploadImage(x, f.slug))); setF(cur => cur && { ...cur, screenshots: [...cur.screenshots, ...urls.map(url => ({ url, alt: '' }))] }) }
       say('Image uploaded')
     } catch (e) { say((e as Error).message, true) }
+    setBusy('')
+  }
+  const upVideo = async (files: FileList | null) => {
+    if (!files?.length) return
+    if (!f.slug) return setErrs({ ...errs, slug: 'Add a title and slug before uploading a video.' })
+    setBusy('Uploading video…')
+    try { set('video_url', await uploadVideo(files[0], f.slug)); say('Video uploaded') } catch (e) { say((e as Error).message, true) }
     setBusy('')
   }
   const shot = (i: number, s: Screenshot | null) => { const l = [...f.screenshots]; if (s) l[i] = s; else l.splice(i, 1); set('screenshots', l) }
@@ -103,6 +110,11 @@ export default function ProjectForm() {
               {f.thumbnail_url ? <div className="thumb"><ProjectArt p={{ ...f, id: 'x' }} /><button type="button" className="btn" onClick={() => set('thumbnail_url', null)}>Remove</button></div>
                 : <button type="button" className="drop" onClick={() => thumbIn.current?.click()}>Choose a thumbnail (JPG, PNG or WebP)</button>}
               <input ref={thumbIn} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={e => { up(e.target.files, 'thumb'); e.target.value = '' }} /></div>
+            <div className="f"><span className="lbl">Preview video</span>
+              {f.video_url ? <div className="thumb"><video src={f.video_url} muted loop autoPlay playsInline style={{ width: '100%', borderRadius: 10 }} /><button type="button" className="btn" onClick={() => set('video_url', null)}>Remove</button></div>
+                : <button type="button" className="drop" onClick={() => vidIn.current?.click()}>Choose a short screen recording (MP4 or WebM, up to 25 MB)</button>}
+              <input ref={vidIn} type="file" accept="video/mp4,video/webm" hidden onChange={e => { upVideo(e.target.files); e.target.value = '' }} />
+              <small>It plays silently on a loop on your card and project page. 6 to 12 seconds works best.</small></div>
             <div className="f"><span className="lbl">Screenshots</span>
               {f.screenshots.length > 0 && <div className="shotlist">{f.screenshots.map((s, i) => (
                 <figure key={s.url}><img src={s.url} alt="" /><input aria-label={`Caption for screenshot ${i + 1}`} placeholder="Caption" value={s.alt} onChange={e => shot(i, { ...s, alt: e.target.value })} />

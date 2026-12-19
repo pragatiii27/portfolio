@@ -9,7 +9,7 @@
  */
 import type { Project } from '../lib/types'
 
-type Draft = Omit<Project, 'id' | 'published' | 'display_order'>
+type Draft = Omit<Project, 'id' | 'published' | 'display_order' | 'video_url'> & { video_url?: string | null }
 
 const shots = (slug: string, alts: string[]) => alts.map((alt, i) => ({ url: `/projects/${slug}/${i + 1}.webp`, alt }))
 
@@ -185,7 +185,8 @@ const PROJECTS: Draft[] = [
     ],
     workflow: ['PIR sensor detects motion', 'The Pi captures a webcam frame', 'The server classifies the image', 'An animal above the threshold triggers the buzzer', 'The event shows on the dashboard'],
     technologies: ['Python', 'Raspberry Pi', 'TensorFlow / Keras', 'MobileNetV2', 'Flask', 'OpenCV'],
-    thumbnail_url: null,
+    thumbnail_url: '/projects/wildguard/1.webp',
+    video_url: null,
     screenshots: shots('wildguard', ['Confusion matrix on the 30-image test set', 'Training and validation accuracy and loss']),
     github_url: 'https://github.com/pragatiii27/wildguard',
     live_demo_url: null,
@@ -220,6 +221,7 @@ const PROJECTS: Draft[] = [
     workflow: ['Solve a problem on LeetCode', 'The extension sees the "Accepted" response', 'Problem details are fetched', 'The code is committed to your repository', 'The popup updates your stats'],
     technologies: ['JavaScript', 'Chrome Extension (Manifest V3)', 'GitHub REST API', 'LeetCode GraphQL'],
     thumbnail_url: null,
+    video_url: null,
     screenshots: shots('leet2git', ['One-time setup in the extension popup']),
     github_url: 'https://github.com/pragatiii27/Leet2Git',
     live_demo_url: null,
@@ -262,6 +264,7 @@ const PROJECTS: Draft[] = [
 
 export const SEED: Project[] = PROJECTS.map((p, i) => ({
   ...p,
+  video_url: p.video_url ?? null,
   id: `seed-${i + 1}`,
   published: true,
   display_order: i + 1,

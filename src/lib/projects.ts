@@ -2,7 +2,7 @@ import { supabase, BUCKET } from './supabase'
 import { SEED } from '../data/seed'
 import type { Project } from './types'
 
-const norm = (p: Project): Project => ({ ...p, features: p.features ?? [], workflow: p.workflow ?? [], technologies: p.technologies ?? [], screenshots: p.screenshots ?? [], architecture: p.architecture ?? [], solution: p.solution ?? '', deploy_note: p.deploy_note ?? '' })
+const norm = (p: Project): Project => ({ ...p, features: p.features ?? [], workflow: p.workflow ?? [], technologies: p.technologies ?? [], screenshots: p.screenshots ?? [], architecture: p.architecture ?? [], solution: p.solution ?? '', deploy_note: p.deploy_note ?? '', video_url: p.video_url ?? null })
 
 /** Published projects for the public site, in display order. */
 export async function listPublished(): Promise<Project[]> {
@@ -51,7 +51,7 @@ export async function patchProject(id: string, p: Partial<Project>) {
 
 export async function deleteProject(p: Project) {
   const db = need()
-  const paths = [p.thumbnail_url, ...p.screenshots.map(s => s.url)].map(u => u && u.split(`/${BUCKET}/`)[1]).filter(Boolean) as string[]
+  const paths = [p.thumbnail_url, p.video_url, ...p.screenshots.map(s => s.url)].map(u => u && u.split(`/${BUCKET}/`)[1]).filter(Boolean) as string[]
   if (paths.length) await db.storage.from(BUCKET).remove(paths)
   const { error } = await db.from('projects').delete().eq('id', p.id)
   if (error) throw error
@@ -64,6 +64,17 @@ export async function reorder(ids: string[]) {
   if (bad?.error) throw bad.error
 }
 
+export const VIDEO_TYPES = ['video/mp4', 'video/webm']
+export const MAX_VIDEO = 25 * 1024 * 1024
+export async function uploadVideo(file: File, slug: string): Promise<string> {
+  if (!VIDEO_TYPES.includes(file.type)) throw new Error(`${file.name} is not an MP4 or WebM video.`)
+  if (file.size > MAX_VIDEO) throw new Error(`${file.name} is over 25 MB. Trim it to about 10 seconds or export at 720p.`)
+  const path = `${slug || 'project'}/${crypto.randomUUID()}.${file.type === 'video/webm' ? 'webm' : 'mp4'}`
+  const db = need()
+  const { error } = await db.storage.from(BUCKET).upload(path, file, { contentType: file.type })
+  if (error) throw error
+  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl
+}
 export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 export const MAX_IMAGE = 5 * 1024 * 1024
 
