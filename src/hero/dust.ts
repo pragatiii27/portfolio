@@ -89,8 +89,8 @@ export function startHero(root: HTMLElement): () => void {
     if (trail.length > 22 || (mouse.x < -1e3 && trail.length)) trail.shift()
     for (let i = 0; i < trail.length; i++) {
       const p = trail[i], f = (i + 1) / trail.length, [r, g, b] = TRAIL[(i + Math.floor(t * 2)) % 3]
-      cx.beginPath(); cx.fillStyle = `rgba(${r},${g},${b},${(f * 0.32).toFixed(3)})`
-      cx.arc(p.x * dpr, p.y * dpr, (1.5 + f * 5) * dpr, 0, 6.2832); cx.fill()
+      cx.beginPath(); cx.fillStyle = `rgba(${r},${g},${b},${(f * 0.16).toFixed(3)})`
+      cx.arc(p.x * dpr, p.y * dpr, (4 + f * 14) * dpr, 0, 6.2832); cx.fill()
     }
   }
 
