@@ -154,8 +154,8 @@ const PROJECTS: Draft[] = [
     thumbnail_url: '/projects/kal-se-pakka.webp',
     screenshots: shots('kal-se-pakka', ['Dashboard: the next task comes from the top of the max heap', 'Adding a task shows its priority score live', 'Procrastination score and charts', 'History and postponement log']),
     github_url: 'https://github.com/pragatiii27/kal-se-pakka',
-    live_demo_url: null,
-    deploy_note: 'Not deployed yet. You can run it locally in Instant Demo mode in a minute; see the README.',
+    live_demo_url: 'https://kal-se-pakka-ashen.vercel.app',
+    deploy_note: 'Use "Instant Demo Access" to try it without an account; demo data stays in your browser.',
   },
   {
     slug: 'krishisaathi',
