@@ -238,3 +238,22 @@ a.cbtn:hover{border-color:var(--coral);color:#fff}
 @media(prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none}}
 
 
+
+/* hero: faint orbit rings and a soft glow behind the portrait */
+.hero-orbit{position:absolute;left:73%;top:44%;width:min(86vh,52vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 1.6s .3s}
+body.intro-done .hero-orbit{opacity:1}
+.hero-orbit .glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#8FA8FF2e,#C4A8F514 45%,transparent 70%);filter:blur(24px);translate:calc(var(--mx,0) * 26px) calc(var(--my,0) * 20px);transition:translate 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero-orbit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.hero-orbit circle,.hero-orbit ellipse{stroke-width:.8;vector-effect:non-scaling-stroke}
+.hero-orbit .r1 circle:first-child{stroke:#8FA8FF;stroke-opacity:.14}
+.hero-orbit .r2 circle:first-child{stroke:#C4A8F5;stroke-opacity:.16}
+.hero-orbit .r3 ellipse{stroke:#7CCFC4;stroke-opacity:.12}
+.hero-orbit .dot{stroke:none;opacity:.55}
+.hero-orbit .r1 .dot{fill:#8FA8FF}.hero-orbit .r2 .dot{fill:#C4A8F5}.hero-orbit .r3 .dot{fill:#7CCFC4}
+.hero-orbit g{transform-origin:200px 200px;transform-box:view-box}
+.hero-orbit .r1{animation:spin 140s linear infinite}
+.hero-orbit .r2{animation:spin 100s linear infinite reverse}
+.hero-orbit .r3{transform:rotate(-16deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero-orbit{left:50%;top:30%;width:min(92vw,58vh)}}
+@media(prefers-reduced-motion:reduce){.hero-orbit g{animation:none}}
