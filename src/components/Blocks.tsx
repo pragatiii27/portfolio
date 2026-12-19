@@ -23,7 +23,7 @@ export function Card({ p, long = false }: { p: Project; long?: boolean }) {
   const enter = (e: React.MouseEvent<HTMLElement>) => { setK(e.currentTarget.clientWidth / 1280); if (canPeek) timer.current = window.setTimeout(() => setPeek(true), 450) }
   const leave = () => window.clearTimeout(timer.current)
   return (
-    <article className="card-p">
+    <article className="card-p" data-r="">
       <Link to={`/projects/${p.slug}`} className="card-img" aria-label={`Open ${p.title}`} style={{ ['--pa' as string]: p.accent_color }} onMouseEnter={enter} onMouseLeave={leave}>
         <ProjectArt p={p} />
         {peek && <span className={`peek${ready ? ' on' : ''}`} aria-hidden="true">
@@ -57,10 +57,30 @@ export function WorkStrip() {
   const loop = list.length < 4 ? [...list, ...list, ...list] : list
   return (
     <section className="sec strip-sec" aria-labelledby="sw-h">
-      <div className="wrap sec-top"><h2 id="sw-h">Selected work</h2><Link className="more" to="/work">All projects <IArrow /></Link></div>
-      <div className="strip" tabIndex={0} aria-label="Projects, scroll sideways">
+      <div className="wrap sec-top" data-r=""><h2 id="sw-h">Selected work</h2><Link className="more" to="/work">All projects <IArrow /></Link></div>
+      <div className="strip" data-r="" style={{ ['--i' as string]: 2 }} tabIndex={0} aria-label="Projects, scroll sideways">
         <div className="track">
           {[...loop, ...loop].map((p, i) => <div className="slot" key={i} aria-hidden={i >= loop.length || undefined}><Card p={p} /></div>)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function SkillsBlock() {
+  const { skills } = useSite()
+  if (!skills.length) return null
+  return (
+    <section className="sec" aria-labelledby="sk-h">
+      <div className="wrap">
+        <div className="skills-h" data-r=""><h2 id="sk-h">Skills</h2><p>What I build with, the tools I ship with, and how I work with a team.</p></div>
+        <div className="skgrid">
+          {skills.map((g, i) => (
+            <div className="skc" key={g.group} data-r="" style={{ ['--i' as string]: i % 4 }}>
+              <h3>{g.group}</h3>
+              <ul>{g.items.map(t => <li key={t}>{t}</li>)}</ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -71,8 +91,8 @@ export function AboutTeaser() {
   const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
 
   return (
-    <section className="sec">
-      <div className="wrap teaser">
+    <section className="sec" aria-label="About">
+      <div className="wrap teaser" data-r="">
         <img className="ava-lg" src={ME.avatar} alt={ME.name} />
         <div>
           <h2>{ABOUT.bio[0]}</h2>

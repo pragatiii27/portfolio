@@ -21,7 +21,7 @@ export default function ProjectPage() {
   if (p === undefined) return <><Nav /><main className="pp wrap"><p className="state">Loading…</p></main></>
   if (p === null) return <><Nav /><main className="pp wrap"><Link className="back" to="/work">All work</Link><h1 className="big chrome">Not found</h1><p className="lead">This project doesn't exist or isn't published.</p></main></>
 
-  const text = (title: string, body: string) => body && <section><h2>{title}</h2><p>{body}</p></section>
+  const text = (title: string, body: string) => body && <section data-r=""><h2>{title}</h2><p>{body}</p></section>
   return (
     <>
       <Nav />
@@ -40,14 +40,14 @@ export default function ProjectPage() {
         <div className="cover"><ProjectArt p={p} /></div>
         <div className="blocks">
           {text('Overview', p.description)}
-          <section><h2>Built with</h2><ul className="tags">{p.technologies.map(t => <li key={t}>{t}</li>)}</ul>{p.category && <p style={{ marginTop: 16, color: 'var(--dim)', fontSize: 16 }}>{p.category}</p>}</section>
+          <section data-r=""><h2>Built with</h2><ul className="tags">{p.technologies.map(t => <li key={t}>{t}</li>)}</ul>{p.category && <p style={{ marginTop: 16, color: 'var(--dim)', fontSize: 16 }}>{p.category}</p>}</section>
           {text('The problem', p.problem_statement)}
           {text('The approach', p.solution)}
         </div>
-        {p.architecture.length > 0 && <section className="wide"><h2>How it's built</h2><div className="arch">{p.architecture.map(a => <div key={a.layer}><h3>{a.layer}</h3><p>{a.detail}</p></div>)}</div></section>}
-        {p.workflow.length > 0 && <section className="wide"><h2>How it flows</h2><ol className="steps">{p.workflow.map((s, i) => <li key={i}><b>Step {i + 1}</b>{s}</li>)}</ol></section>}
-        {p.features.length > 0 && <section className="wide"><h2>Main features</h2><ul className="feats">{p.features.map(f => <li key={f}>{f}</li>)}</ul></section>}
-        {p.screenshots.length > 0 && <section className="wide"><h2>Screens</h2><div className="shots">{p.screenshots.map(s => <figure key={s.url}><img src={s.url} alt={s.alt || `${p.title} screenshot`} loading="lazy" />{s.alt && <figcaption>{s.alt}</figcaption>}</figure>)}</div></section>}
+        {p.architecture.length > 0 && <section className="wide" data-r=""><h2>How it's built</h2><div className="arch">{p.architecture.map(a => <div key={a.layer}><h3>{a.layer}</h3><p>{a.detail}</p></div>)}</div></section>}
+        {p.workflow.length > 0 && <section className="wide" data-r=""><h2>How it flows</h2><ol className="steps">{p.workflow.map((s, i) => <li key={i}><b>Step {i + 1}</b>{s}</li>)}</ol></section>}
+        {p.features.length > 0 && <section className="wide" data-r=""><h2>Main features</h2><ul className="feats">{p.features.map(f => <li key={f}>{f}</li>)}</ul></section>}
+        {p.screenshots.length > 0 && <section className="wide" data-r=""><h2>Screens</h2><div className="shots">{p.screenshots.map(s => <figure key={s.url}><img src={s.url} alt={s.alt || `${p.title} screenshot`} loading="lazy" />{s.alt && <figcaption>{s.alt}</figcaption>}</figure>)}</div></section>}
         {next && <div className="next"><span style={{ color: 'var(--dim)' }}>Next project</span><Link className="big chrome" style={{ ['--n' as string]: Math.max(next.title.length, 6) }} to={`/projects/${next.slug}`}>{next.title}</Link></div>}
       </main>
       <Footer />

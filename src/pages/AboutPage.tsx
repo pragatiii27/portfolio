@@ -21,7 +21,7 @@ export default function AboutPage() {
           <img src={ME.avatar} alt={ME.name} />
         </aside>
         <div className="about-body">
-          <section id="intro">
+          <section id="intro" data-r="">
             <h1 className="big chrome">{ME.short}</h1>
             <p className="role">{ME.role} <span>| {ME.study}</span></p>
             <div className="links">
@@ -32,14 +32,14 @@ export default function AboutPage() {
             </div>
             {ABOUT.bio.map(t => <p key={t} className="bio">{t}</p>)}
           </section>
-          <section id="studies"><h2>Studies</h2>
+          <section id="studies" data-r=""><h2>Studies</h2>
             {STUDIES.map(s => <div className="item" key={s.what}><div><b>{s.place || s.what}</b><span>{s.when}</span></div><p>{s.what}</p></div>)}
           </section>
-          <section id="skills"><h2>Technical skills</h2>
+          <section id="skills" data-r=""><h2>Technical skills</h2>
             {SKILLS.map(g => <div className="sk" key={g.group}><h3>{g.group}</h3><ul className="tags">{g.items.map(i => <li key={i}>{i}</li>)}</ul></div>)}
           </section>
-          {ACHIEVEMENTS.length > 0 && <section id="achievements"><h2>Achievements</h2>{ACHIEVEMENTS.map(a => <div className="item" key={a.title}><div><b>{a.title}</b></div><p>{a.detail}</p></div>)}</section>}
-          <section id="interests"><h2>Interests</h2><ul className="tags">{interests.map(i => <li key={i}>{i}</li>)}</ul></section>
+          {ACHIEVEMENTS.length > 0 && <section id="achievements" data-r=""><h2>Achievements</h2>{ACHIEVEMENTS.map(a => <div className="item" key={a.title}><div><b>{a.title}</b></div><p>{a.detail}</p></div>)}</section>}
+          <section id="interests" data-r=""><h2>Interests</h2><ul className="tags">{interests.map(i => <li key={i}>{i}</li>)}</ul></section>
         </div>
       </div>
     </Page>

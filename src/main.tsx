@@ -9,6 +9,8 @@ import ContactPage from './pages/ContactPage'
 import { lazy, Suspense } from 'react'
 const AdminApp = lazy(() => import('./pages/admin/AdminApp'))
 import './styles.css'
+import { startReveal } from './lib/reveal'
+startReveal()
 import { SiteProvider } from './lib/site'
 
 createRoot(document.getElementById('root')!).render(

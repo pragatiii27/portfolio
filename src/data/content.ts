@@ -35,11 +35,12 @@ export const STUDIES = [
 export const ACHIEVEMENTS: { title: string; detail: string }[] = []
 
 export const SKILLS: { group: string; items: string[] }[] = [
-  { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Three.js / React Three Fiber', 'Framer Motion'] },
-  { group: 'Backend', items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'Prisma', 'REST APIs', 'JWT auth'] },
-  { group: 'Databases', items: ['PostgreSQL', 'Supabase', 'SQLAlchemy', 'Row Level Security'] },
-  { group: 'AI and machine learning', items: ['LLM evaluation', 'Ollama', 'OpenAI API', 'OpenCV', 'TensorFlow', 'Keras'] },
+  { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'React Router', 'Three.js / React Three Fiber', 'GSAP', 'Framer Motion', 'Recharts'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'Prisma', 'REST APIs', 'JWT auth', 'Zod'] },
+  { group: 'Databases', items: ['PostgreSQL', 'Supabase', 'SQLAlchemy', 'Row Level Security', 'SQL'] },
+  { group: 'AI and machine learning', items: ['LLM evaluation', 'Ollama', 'OpenAI API', 'TensorFlow', 'Keras', 'MobileNetV2 transfer learning', 'OpenCV'] },
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL'] },
-  { group: 'Tools', items: ['Git', 'Vercel', 'Render', 'Docker', 'Raspberry Pi'] },
-  { group: 'Soft skills', items: ['Communication', 'Teamwork', 'Problem solving', 'Presenting ideas'] },
+  { group: 'Core CS', items: ['Data structures (heaps, graphs)', 'Algorithms', 'DBMS', 'OOP'] },
+  { group: 'Tools and platforms', items: ['Git', 'GitHub', 'Vercel', 'Render', 'Docker', 'Vitest', 'Chrome Extensions (MV3)', 'Raspberry Pi'] },
+  { group: 'Soft skills', items: ['Communication', 'Teamwork', 'Problem solving', 'Presenting ideas', 'Writing clear documentation'] },
 ]
