@@ -93,7 +93,6 @@ export default function ProjectForm() {
             <div className="f"><label htmlFor="prob">Problem statement</label><textarea id="prob" maxLength={3000} value={f.problem_statement} onChange={e => set('problem_statement', e.target.value)} /><small>What was wrong before this existed?</small></div>
             <div className="f"><label htmlFor="sol">The approach</label><textarea id="sol" maxLength={3000} value={f.solution} onChange={e => set('solution', e.target.value)} /><small>How the project solves the problem.</small></div>
             <div className="f"><label htmlFor="arch">How it's built</label><textarea id="arch" value={arch} onChange={e => setArch(e.target.value)} /><small>One layer per line, like "API: Express with Zod validation".</small></div>
-            <div className="f"><label htmlFor="mine">My contribution</label><textarea id="mine" maxLength={3000} value={f.my_contribution} onChange={e => set('my_contribution', e.target.value)} /><small>Your own part: what you built and the decisions you made.</small></div>
             <div className="two">
               <div className="f"><label htmlFor="feat">Main features</label><textarea id="feat" value={feat} onChange={e => setFeat(e.target.value)} /><small>One per line.</small></div>
               <div className="f"><label htmlFor="flow">How it works</label><textarea id="flow" value={flow} onChange={e => setFlow(e.target.value)} /><small>One step per line, in order.</small></div>

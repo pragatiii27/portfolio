@@ -9,9 +9,11 @@ import ContactPage from './pages/ContactPage'
 import { lazy, Suspense } from 'react'
 const AdminApp = lazy(() => import('./pages/admin/AdminApp'))
 import './styles.css'
+import { SiteProvider } from './lib/site'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <SiteProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -23,5 +25,6 @@ createRoot(document.getElementById('root')!).render(
         <Route path="*" element={<Home />} />
       </Routes>
     </BrowserRouter>
+    </SiteProvider>
   </StrictMode>,
 )

@@ -1,6 +1,6 @@
+import { useSite } from '../lib/site'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ABOUT, ME } from '../data/content'
 import { listPublished } from '../lib/projects'
 import type { Project } from '../lib/types'
 import ProjectArt from './ProjectArt'
@@ -57,6 +57,8 @@ export function WorkStrip() {
 }
 
 export function AboutTeaser() {
+  const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
+
   return (
     <section className="sec">
       <div className="wrap teaser">
@@ -72,6 +74,8 @@ export function AboutTeaser() {
 }
 
 export function ContactBlock({ big = false }: { big?: boolean }) {
+  const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
+
   return (
     <section className={`sec contact${big ? ' big-c' : ''}`}>
       <div className="wrap">

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../../lib/supabase'
+import ProfileForm from './ProfileForm'
 import Dashboard from './Dashboard'
 import ProjectForm from './ProjectForm'
 import './admin.css'
@@ -42,13 +43,14 @@ export default function AdminApp() {
     <div className="ad">
       <header className="ad-top">
         <b>PORTFOLIO ADMIN</b>
-        <nav><Link className="btn" to="/admin">Projects</Link><Link className="btn" to="/admin/new">Add project</Link><a className="btn" href="/" target="_blank" rel="noreferrer">View site</a><button className="btn" onClick={() => supabase!.auth.signOut()}>Log out</button></nav>
+        <nav><Link className="btn" to="/admin">Projects</Link><Link className="btn" to="/admin/new">Add project</Link><Link className="btn" to="/admin/profile">Profile & resume</Link><a className="btn" href="/" target="_blank" rel="noreferrer">View site</a><button className="btn" onClick={() => supabase!.auth.signOut()}>Log out</button></nav>
       </header>
       <main className="ad-main">
         <Routes>
           <Route index element={<Dashboard />} />
           <Route path="new" element={<ProjectForm />} />
           <Route path="edit/:id" element={<ProjectForm />} />
+          <Route path="profile" element={<ProfileForm />} />
         </Routes>
       </main>
     </div>

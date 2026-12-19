@@ -51,8 +51,7 @@ from `src/data/seed.ts`. The admin page asks you to connect Supabase.
 ### 2. Create the Supabase project
 
 1. Go to https://supabase.com, create a free project, and wait for it to start.
-2. **SQL Editor → New query**: paste all of `supabase/migrations/001_portfolio.sql` and run it.
-3. New query again: paste `supabase/seed.sql` and run it. Your projects are now database rows.
+2. **SQL Editor → New query**: paste all of `supabase/setup-all.sql` and run it. That creates the tables, security rules, image and resume storage, and your projects.
 
 ### 3. Connect the site
 
@@ -88,10 +87,10 @@ database rules below decide what it can do.
 
 - **Add a project:** /admin → Add project → fill in → Save draft or Publish. No code changes.
 - **Hide a project:** switch Live off. **Reorder:** the arrows in the table.
-- **About, studies, skills, achievements, contact links:** edit `src/data/content.ts`.
+- **Profile, resume, studies, skills, achievements, contact links:** /admin → Profile & resume. (Without Supabase they come from `src/data/content.ts`.)
   Achievements stay hidden until you add one. Replace "Your college name" in STUDIES.
 - **Profile photo:** `public/avatar.webp`.
-- **Resume:** put your PDF at `public/resume.pdf`.
+- **Resume:** /admin → Profile & resume → Upload resume (PDF).
 - **Different photo for the dust:** replace `public/me-dust.png` (white = more dust, black = none).
 
 ## Deploy

@@ -1,9 +1,11 @@
+import { useSite } from '../lib/site'
 import { useEffect, useRef } from 'react'
 import { startHero } from '../hero/dust'
 import { Link } from 'react-router-dom'
-import { ME } from '../data/content'
 
 export default function Hero() {
+  const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
+
   const ref = useRef<HTMLElement>(null)
   useEffect(() => startHero(ref.current!), [])
   return (

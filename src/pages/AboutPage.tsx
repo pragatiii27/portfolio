@@ -1,9 +1,11 @@
+import { useSite } from '../lib/site'
 import { useEffect, useState } from 'react'
 import Page from './Page'
-import { ABOUT, ACHIEVEMENTS, ME, SKILLS, STUDIES } from '../data/content'
 import { IFile, IGithub, ILinkedin, IMail } from '../components/Icons'
 
 export default function AboutPage() {
+  const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
+
   const parts = [['intro', 'Introduction'], ['studies', 'Studies'], ['skills', 'Technical skills'], ...(ACHIEVEMENTS.length ? [['achievements', 'Achievements']] : []), ['interests', 'Interests']]
   const [at, setAt] = useState('intro')
   useEffect(() => {

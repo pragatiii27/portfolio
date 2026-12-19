@@ -1,5 +1,5 @@
+import { useSite } from '../lib/site'
 import { Link, NavLink } from 'react-router-dom'
-import { ME } from '../data/content'
 import { IGrid, IHome, IMail, IUser } from './Icons'
 
 const LINKS = [
@@ -11,6 +11,8 @@ const LINKS = [
 
 /** Floating pill menu. On the home page it fades in once the intro finishes. */
 export default function Nav({ home = false }: { home?: boolean }) {
+  const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
+
   return (
     <header className={`nav${home ? ' home' : ''}`}>
       <Link className="me" to="/">{ME.short}</Link>

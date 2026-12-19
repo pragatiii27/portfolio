@@ -6,9 +6,9 @@ export const ME = {
   role: 'Full-Stack Developer',
   study: 'Computer Engineering Student',
   line: 'Full-stack apps with real databases, real users in mind, and AI where it helps.',
-  email: '',
+  email: 'pragatisuryawanshi2707@gmail.com',
   github: 'https://github.com/pragatiii27',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/pragatii27',
   resume: '', // e.g. '/resume.pdf' after you put the file in public/
   avatar: '/avatar.webp',
 }
@@ -28,7 +28,7 @@ export const ABOUT = {
 
 // Your studies. Add your college name to `place` (it stays hidden while empty).
 export const STUDIES = [
-  { place: '', what: 'B.Tech in Computer Engineering', when: 'Third year, graduating 2028' },
+  { place: 'K. K. Wagh Institute of Engineering Education and Research', what: 'B.Tech in Computer Engineering', when: 'Third year, graduating 2028' },
 ]
 
 // Add hackathons, awards or certifications here. Leave empty to hide the section.

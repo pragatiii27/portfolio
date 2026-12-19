@@ -1,7 +1,9 @@
-import { ME } from '../data/content'
+import { useSite } from '../lib/site'
 import { IGithub, ILinkedin, IMail } from './Icons'
 
 export default function Footer() {
+  const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
+
   return (
     <footer className="foot wrap">
       <span>© {new Date().getFullYear()} {ME.name}</span>

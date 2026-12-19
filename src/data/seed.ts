@@ -5,7 +5,7 @@
  * - `npm run seed:sql` turns this file into supabase/seed.sql, so the database starts with the same content.
  * - After Supabase is connected, edit projects in /admin instead.
  *
- * Only write what the code actually does. `my_contribution` stays empty until you fill it in yourself.
+ * Only write what the code actually does.
  */
 import type { Project } from '../lib/types'
 

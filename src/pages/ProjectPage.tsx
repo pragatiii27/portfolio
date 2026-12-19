@@ -43,7 +43,6 @@ export default function ProjectPage() {
           <section><h2>Built with</h2><ul className="tags">{p.technologies.map(t => <li key={t}>{t}</li>)}</ul>{p.category && <p style={{ marginTop: 16, color: 'var(--dim)', fontSize: 16 }}>{p.category}</p>}</section>
           {text('The problem', p.problem_statement)}
           {text('The approach', p.solution)}
-          {text('My contribution', p.my_contribution)}
         </div>
         {p.architecture.length > 0 && <section className="wide"><h2>How it's built</h2><div className="arch">{p.architecture.map(a => <div key={a.layer}><h3>{a.layer}</h3><p>{a.detail}</p></div>)}</div></section>}
         {p.workflow.length > 0 && <section className="wide"><h2>How it flows</h2><ol className="steps">{p.workflow.map((s, i) => <li key={i}><b>Step {i + 1}</b>{s}</li>)}</ol></section>}
