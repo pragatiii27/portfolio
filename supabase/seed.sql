@@ -21,7 +21,7 @@ insert into public.projects (title, slug, tagline, description, problem_statemen
  array['React','TypeScript','Express','PostgreSQL','Drizzle ORM','OpenAI API','OpenWeatherMap']::text[],
  array['Crop suitability scoring from soil parameters','Natural-language recommendations from GPT-4o','Live weather data and forecasts','AI chat assistant for farming questions','English, Hindi and Marathi']::text[],
  array['Farmer enters soil data and location','Weather is fetched for that place','Scoring model ranks suitable crops','AI explains the recommendation','Farmer can ask follow-up questions in chat']::text[],
- 'Machine learning', '/projects/krishisaathi.webp', 'https://github.com/pragatiii27/KrishiSaathi', null, '#86C9BB', false, true, 3),
+ 'Machine learning', '/projects/krishisaathi.webp', 'https://github.com/pragatiii27/KrishiSaathi', 'https://krishisaathi-jbro.onrender.com/', '#86C9BB', false, true, 3),
 ('WildGuard', 'wildguard', 'AI-powered wildlife intrusion detection and alert system.',
  'WildGuard watches an area with a camera and a motion sensor. When something moves, a trained model classifies the animal on the device and raises an alert.',
  '',
