@@ -69,7 +69,7 @@ const PROJECTS: Draft[] = [
       { layer: '3D', detail: 'The hotel is drawn procedurally with Three.js and React Three Fiber: no 3D models or textures. Floors, windows and the rooftop pool come from the same floor data the database uses.' },
       { layer: 'Logic', detail: 'Request classifier and guardrails, role permissions, workflow states and evidence-backed insights live in plain TypeScript modules covered by Vitest unit tests.' },
       { layer: 'Database', detail: 'Supabase Postgres schema with row-level security, request RPCs, seed data and SQL tests, so a guest can never read team notes or another stay\'s requests even if the app has a bug.' },
-      { layer: 'Demo mode', detail: 'The deployed version runs on a browser-side demo store that syncs between tabs, so anyone can sign in as a guest and a staff member side by side without an account.' },
+      { layer: 'Live demo', detail: 'The deployed site runs on Supabase. Picking a persona signs you in anonymously, no password, and a database function gives that session the persona\'s role, so RLS decides what each one sees. The app checks each action with the same rules locally, then commits it through the RPCs.' },
     ],
     features: [
       'One-tap guest requests with live status: received, on the way, done',
@@ -85,7 +85,7 @@ const PROJECTS: Draft[] = [
     screenshots: shots('stayiq', ['Staff queue: only their department, sorted by urgency', 'Manager dashboard with evidence-backed insights', 'Guest app: home, one-tap requests, concierge', 'Floor map of live requests']),
     github_url: 'https://github.com/pragatiii27/StayIQ',
     live_demo_url: 'https://stay-iq-five.vercel.app',
-    deploy_note: 'The live site runs in demo mode: pick a demo account on the sign-in page. Live Supabase sign-in and an LLM-backed concierge are not switched on yet.',
+    deploy_note: 'The live site runs on Supabase: pick a guest in one tab and their department\'s staff in another, and the request moves between them. The concierge is rule-based; an LLM is not switched on.',
   },
   {
     slug: 'nmc-kumbh',
