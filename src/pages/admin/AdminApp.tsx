@@ -10,11 +10,13 @@ import './admin.css'
 export default function AdminApp() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null)
+  // An invite or reset link lands here with type=invite|recovery in the URL hash.
+  const [needsPw, setNeedsPw] = useState(() => /type=(invite|recovery)/.test(window.location.hash))
   useEffect(() => {
     document.title = 'Admin | Portfolio'; document.body.classList.add('intro-done')
     if (!supabase) return setSession(null)
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
+    const { data } = supabase.auth.onAuthStateChange((e, s) => { setSession(s); if (e === 'PASSWORD_RECOVERY') setNeedsPw(true) })
     return () => data.subscription.unsubscribe()
   }, [])
   useEffect(() => {
@@ -31,6 +33,7 @@ export default function AdminApp() {
   )
   if (session === undefined) return <div className="gate"><p>Checking your sign-in…</p></div>
   if (!session) return <Login />
+  if (needsPw) return <SetPassword done={() => { setNeedsPw(false); history.replaceState(null, '', '/admin') }} />
   if (isAdmin === null) return <div className="gate"><p>Checking access…</p></div>
   if (!isAdmin) return (
     <div className="gate"><div className="card">
@@ -57,8 +60,40 @@ export default function AdminApp() {
   )
 }
 
+function SetPassword({ done }: { done: () => void }) {
+  const [pw, setPw] = useState(''), [pw2, setPw2] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false)
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault(); setErr('')
+    if (pw.length < 10) return setErr('Use at least 10 characters.')
+    if (pw !== pw2) return setErr('The two passwords don\'t match.')
+    setBusy(true)
+    const { error } = await supabase!.auth.updateUser({ password: pw })
+    setBusy(false)
+    if (error) return setErr(error.message)
+    done()
+  }
+  return (
+    <div className="gate">
+      <form className="card" onSubmit={submit} noValidate>
+        <h1>Set your password</h1>
+        <p style={{ color: 'var(--dim)' }}>You'll use this with your email to sign in to the admin.</p>
+        <div className="f"><label htmlFor="np">New password</label><input id="np" type="password" autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} /></div>
+        <div className="f"><label htmlFor="np2">Type it again</label><input id="np2" type="password" autoComplete="new-password" value={pw2} onChange={e => setPw2(e.target.value)} /></div>
+        {err && <p className="err" role="alert">{err}</p>}
+        <button className="btn solid" disabled={busy}>{busy ? 'Saving…' : 'Save password'}</button>
+      </form>
+    </div>
+  )
+}
+
 function Login() {
-  const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false)
+  const [email, setEmail] = useState(''), [pw, setPw] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false), [note, setNote] = useState('')
+  const forgot = async () => {
+    setErr(''); setNote('')
+    if (!email) return setErr('Enter your email first, then press "Forgot password".')
+    const { error } = await supabase!.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/admin' })
+    if (error) setErr(error.message); else setNote('Check your inbox for a link to set a new password.')
+  }
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setErr('')
     if (!email || !pw) return setErr('Enter your email and password.')
@@ -74,7 +109,9 @@ function Login() {
         <div className="f"><label htmlFor="em">Email</label><input id="em" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} /></div>
         <div className="f"><label htmlFor="pw">Password</label><input id="pw" type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} /></div>
         {err && <p className="err" role="alert">{err}</p>}
+        {note && <p role="status" style={{ fontSize: 14 }}>{note}</p>}
         <button className="btn solid" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        <button type="button" className="btn" onClick={forgot}>Forgot password</button>
         <Link to="/" style={{ color: 'var(--dim)', fontSize: 14 }}>Back to the site</Link>
       </form>
     </div>
