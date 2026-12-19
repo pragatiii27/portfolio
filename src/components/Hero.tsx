@@ -12,8 +12,6 @@ export default function Hero() {
   return (
     <section className="hero" ref={ref} id="home" aria-label="Introduction">
       <canvas aria-hidden="true" />
-      <div className="hero-glow" aria-hidden="true" />
-      <img className="hero-photo" src="/me-photo.webp" alt={ME.short || ME.name} width={710} height={1206} fetchPriority="high" />
       <h1 className="hero-word" aria-hidden="true" />
       <div className="hero-sub">
         <span className="hero-pill"><i aria-hidden="true" />Open to internships</span>
