@@ -11,14 +11,6 @@ export default function Hero() {
   const [first, ...rest] = (ME.short || ME.name).split(' ')
   return (
     <section className="hero" ref={ref} id="home" aria-label="Introduction">
-      <div className="hero-orbit" aria-hidden="true">
-        <div className="glow" />
-        <svg viewBox="0 0 400 400">
-          <g className="r1"><circle cx="200" cy="200" r="196" /><circle className="dot" cx="396" cy="200" r="3" /></g>
-          <g className="r2"><circle cx="200" cy="200" r="148" strokeDasharray="2 7" /><circle className="dot" cx="200" cy="52" r="2.4" /></g>
-          <g className="r3"><ellipse cx="200" cy="200" rx="198" ry="62" /><circle className="dot" r="2.2"><animateMotion dur="48s" repeatCount="indefinite" path="M2,200 a198,62 0 1,0 396,0 a198,62 0 1,0 -396,0" /></circle></g>
-        </svg>
-      </div>
       <canvas aria-hidden="true" />
       <h1 className="hero-word" aria-hidden="true" />
       <div className="hero-sub">
