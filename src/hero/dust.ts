@@ -2,16 +2,15 @@ import gsap from 'gsap'
 
 /**
  * The hero intro: a ball drops, turns into "!", letters flip out to spell PRAGATI,
- * the word scrambles into PORTFOLIO, then dust falls into Pragati's portrait.
+ * the word fades, then dust falls into Pragati's portrait on the right while her details appear on the left.
  * Returns a cleanup function.
  */
 export function startHero(root: HTMLElement): () => void {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   const W = root.querySelector<HTMLElement>('.hero-word')!
   const cv = root.querySelector<HTMLCanvasElement>('canvas')!
-  const sub = root.querySelector<HTMLElement>('.hero-sub')!
   const cx = cv.getContext('2d')!
-  type P = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; l: number }
+  type P = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; l: number; e: number; rim: boolean }
   let w = 0, h = 0, dpr = 1, N = 0, P: P[] = [], rain = 0, img: ImageData, buf: Uint32Array
   const mouse = { x: -9e3, y: -9e3 }
   let tl: gsap.core.Timeline | null = null, raf = 0, visible = true, alive = true
@@ -21,21 +20,26 @@ export function startHero(root: HTMLElement): () => void {
 
   function targets() {
     if (!ME.complete || !ME.naturalWidth) return []
-    const m = w < 720, bh = h * (m ? 0.64 : 0.9), bw = bh * ME.naturalWidth / ME.naturalHeight, ox = (w - bw) / 2, oy = m ? h * 0.09 : h * 0.08
+    // split layout: portrait on the right on wide screens, top centre on narrow ones
+    const m = w < 900, bh = h * (m ? 0.56 : 0.94), bw = bh * ME.naturalWidth / ME.naturalHeight
+    const ox = m ? (w - bw) / 2 : Math.min(w * 0.73 - bw / 2, w - bw * 0.9), oy = m ? h * 0.05 : h * 0.06, mid = ox + bw / 2
     const q = document.createElement('canvas'); q.width = ME.naturalWidth; q.height = ME.naturalHeight
     const c = q.getContext('2d')!; c.drawImage(ME, 0, 0)
-    const d = c.getImageData(0, 0, q.width, q.height).data, T: number[][] = [], k = bw / q.width
+    const d = c.getImageData(0, 0, q.width, q.height).data, T: number[][] = [], k = bw / q.width, QW = q.width
+    const lum = (x: number, y: number) => d[(Math.min(y, q.height - 1) * QW + Math.min(x, QW - 1)) * 4] / 255
     let tries = 0
     while (T.length < N && tries++ < N * 40) {
-      const x = Math.random() * q.width | 0, y = Math.random() * q.height | 0, l = d[(y * q.width + x) * 4] / 255
-      if (Math.random() < Math.pow(l, 1.05)) T.push([ox + (x + Math.random()) * k, oy + (y + Math.random()) * k, l])
+      const x = Math.random() * QW | 0, y = Math.random() * q.height | 0, l = lum(x, y)
+      // edges (face, hair, shoulders) get extra dots so the outline reads sharply
+      const e = Math.min(1, (Math.abs(l - lum(x + 2, y)) + Math.abs(l - lum(x, y + 2))) * 3)
+      if (Math.random() < Math.max(Math.pow(l, 1.05) * 0.9, e * 0.85)) T.push([ox + (x + Math.random()) * k, oy + (y + Math.random()) * k, l, e, ox + x * k > mid ? 1 : 0])
     }
     return T
   }
   function retarget() {
     P = targets().map((t, i) => {
       const p = P[i] ?? ({ x: t[0] + (Math.random() - 0.5) * w * 0.3, y: -20 - Math.random() * h * 0.45, vx: 0, vy: 0 } as P)
-      p.tx = t[0]; p.ty = t[1]; p.l = t[2]; return p
+      p.tx = t[0]; p.ty = t[1]; p.l = t[2]; p.e = t[3]; p.rim = t[4] === 1; return p
     })
   }
   function size() {
@@ -61,37 +65,29 @@ export function startHero(root: HTMLElement): () => void {
       p.vx = (p.vx + ax * dt) * 0.82; p.vy = (p.vy + ay * dt) * 0.82; p.x += p.vx * dt; p.y += p.vy * dt
       const X = p.x * dpr | 0, Y = p.y * dpr | 0
       if (X < 0 || Y < 0 || X >= W2 || Y >= H2) continue
-      const i = (Y * W2 + X) * 4, a = d8[i + 3] + 70 + p.l * 150
-      d8[i] = d8[i + 1] = d8[i + 2] = 255; d8[i + 3] = a > 255 ? 255 : a
+      // brighter areas get bigger dots; the right-hand edge catches a soft blue rim light
+      const rim = p.rim && p.e > 0.28, r = rim ? 170 : 255, g = rim ? 192 : 255, a0 = 70 + p.l * 150 + p.e * 60
+      const n = p.l > 0.62 && X + 1 < W2 && Y + 1 < H2 ? 2 : 1
+      for (let oy2 = 0; oy2 < n; oy2++) for (let ox2 = 0; ox2 < n; ox2++) {
+        const i = ((Y + oy2) * W2 + X + ox2) * 4, a = d8[i + 3] + a0
+        d8[i] = r; d8[i + 1] = g; d8[i + 2] = 255; d8[i + 3] = a > 255 ? 255 : a
+      }
     }
     cx.putImageData(img, 0, 0)
   }
 
-  const fin = () => { const m = innerWidth < 720, fs = Math.min(innerWidth * (m ? 0.138 : 0.135), 240); return { fs, y: -(sub.offsetHeight + (m ? 30 : 46) + fs * 0.22) } }
   const done = () => document.body.classList.add('intro-done')
 
   function build() {
     W.innerHTML = 'PRAGAT'.split('').map(c => `<span class="l">${c}</span>`).join('') + '<span class="i">I<i class="bar"></i><i class="ball"></i></span>'
-  }
-  function scramble() {
-    const s = gsap.timeline(), to = 'PORTFOLIO', spans = [...W.children] as HTMLElement[]
-    spans.forEach((e, i) => s.to(e, { rotateX: 90, duration: 0.16, ease: 'power2.in', onComplete: () => { e.textContent = to[i]; e.className = ''; e.style.width = ''; e.style.background = '' } }, i * 0.06)
-      .to(e, { rotateX: 0, duration: 0.3, ease: 'back.out(2)' }, i * 0.06 + 0.16))
-    s.add(() => {
-      for (const c of to.slice(spans.length)) {
-        const n = document.createElement('span'); n.textContent = c; W.appendChild(n)
-        gsap.fromTo(n, { rotateY: -90, opacity: 0, x: -20 }, { rotateY: 0, opacity: 1, x: 0, duration: 0.4, ease: 'back.out(2)' })
-      }
-    }, spans.length * 0.06 + 0.1)
-    return s
   }
   function intro() {
     build(); rain = 0; document.body.classList.remove('intro-done')
     P.forEach(p => { p.y = -20 - Math.random() * h * 0.45; p.x = p.tx + (Math.random() - 0.5) * w * 0.2 })
     const L = [...W.querySelectorAll<HTMLElement>('.l')], I = W.querySelector<HTMLElement>('.i')!, ball = W.querySelector('.ball')!, bar = W.querySelector('.bar')!
     const widths = L.map(e => e.getBoundingClientRect().width)
-    gsap.set(W, { top: '50%', yPercent: -50, y: 0, fontSize: 'clamp(64px,13vw,190px)' })
-    gsap.set(L, { width: 0, opacity: 0, rotateY: -100, rotateX: 40, y: -40 }); gsap.set(sub, { opacity: 0 }); gsap.set(I, { background: 'none' })
+    gsap.set(W, { top: '50%', yPercent: -50, y: 0, opacity: 1, scale: 1, filter: 'none', fontSize: 'clamp(64px,13vw,190px)' })
+    gsap.set(L, { width: 0, opacity: 0, rotateY: -100, rotateX: 40, y: -40 }); gsap.set(I, { background: 'none' })
     tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { done(); try { sessionStorage.setItem('introSeen', '1') } catch { /* private mode */ } } })
       .fromTo(ball, { y: -innerHeight * 0.6 }, { y: 0, duration: 1.1, ease: 'bounce.out' })
       .to(bar, { scaleY: 1, duration: 0.35, ease: 'back.out(2)' }, '+=.1')
@@ -100,16 +96,13 @@ export function startHero(root: HTMLElement): () => void {
       .to(I, { rotate: 0, duration: 0.4, ease: 'elastic.out(1,.5)' }, '-=.25')
       .to(bar, { scaleY: 1.62, duration: 0.25 }, '-=.1').to(ball, { y: '-.06em', opacity: 0, duration: 0.25 }, '<')
       .set(I, { color: '', background: '' }).set([bar, ball], { opacity: 0 })
-      .add(scramble(), '+=.55')
-      .to(W, { top: '100%', yPercent: -100, y: () => fin().y, fontSize: () => fin().fs + 'px', duration: 1.1, ease: 'expo.inOut' }, '+=.35')
-      .add(() => { rain = 1 }, '-=1')
-      .add(done, '-=.4')
-      .to(sub, { opacity: 1, duration: 0.8 }, '-=.3')
+      .to(W, { opacity: 0, scale: 0.9, filter: 'blur(6px)', duration: 0.8, ease: 'power2.in' }, '+=.7')
+      .add(() => { rain = 1 }, '-=.5')
+      .add(done, '+=.3')
   }
   function finalState() {
     tl?.kill(); tl = null
-    W.innerHTML = 'PORTFOLIO'.split('').map(c => `<span>${c}</span>`).join('')
-    const f = fin(); gsap.set(W, { top: '100%', yPercent: -100, y: f.y, fontSize: f.fs + 'px' }); gsap.set(sub, { opacity: 1 })
+    W.innerHTML = ''; gsap.set(W, { opacity: 0 })
     rain = 1; P.forEach(p => { p.x = p.tx; p.y = p.ty }); done()
   }
   const skip = () => { if (tl && tl.isActive()) { tl.progress(1); P.forEach(p => { p.x = p.tx; p.y = p.ty }) } }

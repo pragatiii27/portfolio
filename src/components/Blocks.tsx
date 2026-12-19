@@ -91,7 +91,7 @@ export function AboutTeaser() {
   const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
 
   return (
-    <section className="sec" aria-label="About">
+    <section className="sec" id="about" aria-label="About">
       <div className="wrap teaser" data-r="">
         <img className="ava-lg" src={ME.avatar} alt={ME.name} />
         <div>
