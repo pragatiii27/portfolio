@@ -22,7 +22,7 @@ export default function Nav({ home = false }: { home?: boolean }) {
         ))}
       </nav>
       <div className="right">
-        <a className="btn cv" href={ME.resume} target="_blank" rel="noreferrer">Resume</a>
+        {ME.resume && <a className="btn cv" href={ME.resume} target="_blank" rel="noreferrer">Resume</a>}
         <Link to="/about" className="ava" aria-label="About Pragati"><img src={ME.avatar} alt="" /></Link>
       </div>
     </header>

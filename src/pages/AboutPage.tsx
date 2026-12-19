@@ -24,14 +24,14 @@ export default function AboutPage() {
             <p className="role">{ME.role} <span>| {ME.study}</span></p>
             <div className="links">
               <a href={ME.github} target="_blank" rel="noreferrer"><IGithub />GitHub</a>
-              <a href={ME.linkedin} target="_blank" rel="noreferrer"><ILinkedin />LinkedIn</a>
-              <a href={`mailto:${ME.email}`}><IMail />Email</a>
-              <a href={ME.resume} target="_blank" rel="noreferrer"><IFile />Resume</a>
+              {ME.linkedin && <a href={ME.linkedin} target="_blank" rel="noreferrer"><ILinkedin />LinkedIn</a>}
+              {ME.email && <a href={`mailto:${ME.email}`}><IMail />Email</a>}
+              {ME.resume && <a href={ME.resume} target="_blank" rel="noreferrer"><IFile />Resume</a>}
             </div>
             {ABOUT.bio.map(t => <p key={t} className="bio">{t}</p>)}
           </section>
           <section id="studies"><h2>Studies</h2>
-            {STUDIES.map(s => <div className="item" key={s.place}><div><b>{s.place}</b><span>{s.when}</span></div><p>{s.what}</p></div>)}
+            {STUDIES.map(s => <div className="item" key={s.what}><div><b>{s.place || s.what}</b><span>{s.when}</span></div><p>{s.what}</p></div>)}
           </section>
           <section id="skills"><h2>Technical skills</h2>
             {SKILLS.map(g => <div className="sk" key={g.group}><h3>{g.group}</h3><ul className="tags">{g.items.map(i => <li key={i}>{i}</li>)}</ul></div>)}

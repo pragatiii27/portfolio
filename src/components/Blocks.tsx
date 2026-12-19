@@ -27,10 +27,13 @@ export function Card({ p, long = false }: { p: Project; long?: boolean }) {
       {long ? <p className="card-desc">{p.description || p.tagline}</p> : <p className="card-desc">{p.tagline}</p>}
       <div className="card-row bottom">
         <Tech items={p.technologies.slice(0, long ? 99 : 4)} />
-        <span className="card-links">
-          {p.github_url && <a href={p.github_url} target="_blank" rel="noreferrer" aria-label={`${p.title} on GitHub`}><IGithub /></a>}
-          <Link to={`/projects/${p.slug}`}>View project <IArrow /></Link>
-        </span>
+      </div>
+      <div className="card-row actions">
+        {p.live_demo_url
+          ? <a className="cbtn live" href={p.live_demo_url} target="_blank" rel="noreferrer"><i aria-hidden="true" />Live demo</a>
+          : <span className="cbtn off" title={p.deploy_note || undefined}>No live demo</span>}
+        {p.github_url && <a className="cbtn" href={p.github_url} target="_blank" rel="noreferrer"><IGithub />GitHub</a>}
+        <Link className="cbtn more" to={`/projects/${p.slug}`} aria-label={`${p.title}: full case study`}>Case study <IArrow /></Link>
       </div>
     </article>
   )
@@ -74,12 +77,12 @@ export function ContactBlock({ big = false }: { big?: boolean }) {
       <div className="wrap">
         <div className="cbox">
           {big ? <h1 className="big chrome">Let's talk</h1> : <h2>Want to work together?</h2>}
-          <p>Open to AI/ML internships and roles. The fastest way to reach me is email.</p>
-          <a className="mail" href={`mailto:${ME.email}`}>{ME.email}</a>
+          <p>Open to full-stack and AI/ML internships and roles.{ME.email ? ' The fastest way to reach me is email.' : ''}</p>
+          {ME.email && <a className="mail" href={`mailto:${ME.email}`}>{ME.email}</a>}
           <div className="row">
             <a className="btn" href={ME.github} target="_blank" rel="noreferrer"><IGithub />GitHub</a>
-            <a className="btn" href={ME.linkedin} target="_blank" rel="noreferrer"><ILinkedin />LinkedIn</a>
-            <a className="btn solid" href={ME.resume} target="_blank" rel="noreferrer"><IFile />Resume</a>
+            {ME.linkedin && <a className="btn" href={ME.linkedin} target="_blank" rel="noreferrer"><ILinkedin />LinkedIn</a>}
+            {ME.resume && <a className="btn solid" href={ME.resume} target="_blank" rel="noreferrer"><IFile />Resume</a>}
             {!big && <Link className="btn" to="/contact"><IMail />Contact page</Link>}
           </div>
         </div>

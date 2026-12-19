@@ -1,5 +1,8 @@
 export type Screenshot = { url: string; alt: string }
 
+/** One layer of the technical write-up, e.g. { layer: 'API', detail: 'Express with…' } */
+export type ArchPart = { layer: string; detail: string }
+
 export type Project = {
   id: string
   title: string
@@ -7,6 +10,8 @@ export type Project = {
   tagline: string
   description: string
   problem_statement: string
+  solution: string
+  architecture: ArchPart[]
   my_contribution: string
   features: string[]
   workflow: string[]
@@ -16,6 +21,8 @@ export type Project = {
   screenshots: Screenshot[]
   github_url: string | null
   live_demo_url: string | null
+  /** Shown next to the links: why there is no live demo, or what to expect from it. */
+  deploy_note: string
   accent_color: string
   featured: boolean
   published: boolean

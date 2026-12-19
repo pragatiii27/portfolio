@@ -1,43 +1,44 @@
-// Everything here is plain text you can edit. Replace the placeholder
-// contact details with your real ones.
+// Everything here is plain text you can edit.
+// Leave a contact field empty ('') to hide its button. Never put a placeholder link here.
 export const ME = {
   name: 'Pragati Deepak Suryawanshi',
   short: 'Pragati Suryawanshi',
-  role: 'Aspiring AI/ML Engineer',
+  role: 'Full-Stack Developer',
   study: 'Computer Engineering Student',
-  line: 'Building intelligent systems and meaningful digital experiences.',
-  email: 'your.email@example.com',
+  line: 'Full-stack apps with real databases, real users in mind, and AI where it helps.',
+  email: '',
   github: 'https://github.com/pragatiii27',
-  linkedin: 'https://www.linkedin.com/in/your-profile',
-  resume: '/resume.pdf',
+  linkedin: '',
+  resume: '', // e.g. '/resume.pdf' after you put the file in public/
   avatar: '/avatar.webp',
 }
 
 export const ABOUT = {
   bio: [
-    "I'm a third-year Computer Engineering student working towards a career as an AI/ML engineer.",
-    'I like building the whole thing: the model, the API around it, and the screen people actually use. My projects mix machine learning with solid software engineering, from computer vision on a Raspberry Pi to LLM assistants inside full-stack apps.',
+    "I'm a full-stack developer and third-year Computer Engineering student, with a strong interest in AI/ML.",
+    'I like building the whole thing: the interface people use, the API behind it, the database underneath, and the AI parts when they genuinely help. My projects range from a tender-and-budget system for Kumbh Mela works to a platform that checks whether LLM judges can be trusted.',
   ],
   facts: [
     ['Studying', 'B.Tech Computer Engineering'],
     ['Graduating', '2028'],
-    ['Aiming for', 'AI/ML Engineer'],
-    ['Interests', 'Computer vision, generative AI and LLM apps, intelligent automation, database systems'],
+    ['Focus', 'Full-stack development, with AI/ML'],
+    ['Interests', 'LLM evaluation, computer vision, 3D on the web, database design'],
   ] as [string, string][],
 }
 
-// Your studies. Replace the college name.
+// Your studies. Add your college name to `place` (it stays hidden while empty).
 export const STUDIES = [
-  { place: 'Your college name', what: 'B.Tech in Computer Engineering', when: 'Third year, graduating 2028' },
+  { place: '', what: 'B.Tech in Computer Engineering', when: 'Third year, graduating 2028' },
 ]
 
 // Add hackathons, awards or certifications here. Leave empty to hide the section.
 export const ACHIEVEMENTS: { title: string; detail: string }[] = []
 
 export const SKILLS: { group: string; items: string[] }[] = [
-  { group: 'AI and machine learning', items: ['TensorFlow', 'Keras', 'OpenCV', 'LLM APIs', 'Computer vision', 'Generative AI'] },
-  { group: 'Full-stack development', items: ['React', 'Node.js', 'Flask', 'REST APIs'] },
-  { group: 'Programming languages', items: ['Python', 'JavaScript', 'SQL'] },
-  { group: 'Databases', items: ['PostgreSQL', 'Supabase'] },
-  { group: 'Tools and technologies', items: ['Raspberry Pi', 'IoT sensors', 'PIR sensors'] },
+  { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Three.js / React Three Fiber', 'Framer Motion'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'Prisma', 'REST APIs', 'JWT auth'] },
+  { group: 'Databases', items: ['PostgreSQL', 'Supabase', 'SQLAlchemy', 'Row Level Security'] },
+  { group: 'AI and machine learning', items: ['LLM evaluation', 'Ollama', 'OpenAI API', 'OpenCV', 'TensorFlow', 'Keras'] },
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL'] },
+  { group: 'Tools', items: ['Git', 'Vercel', 'Render', 'Docker', 'Raspberry Pi'] },
 ]

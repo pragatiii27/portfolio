@@ -2,7 +2,7 @@ import { supabase, BUCKET } from './supabase'
 import { SEED } from '../data/seed'
 import type { Project } from './types'
 
-const norm = (p: Project): Project => ({ ...p, features: p.features ?? [], workflow: p.workflow ?? [], technologies: p.technologies ?? [], screenshots: p.screenshots ?? [] })
+const norm = (p: Project): Project => ({ ...p, features: p.features ?? [], workflow: p.workflow ?? [], technologies: p.technologies ?? [], screenshots: p.screenshots ?? [], architecture: p.architecture ?? [], solution: p.solution ?? '', deploy_note: p.deploy_note ?? '' })
 
 /** Published projects for the public site, in display order. */
 export async function listPublished(): Promise<Project[]> {

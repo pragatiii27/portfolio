@@ -14,7 +14,7 @@ export default function Hero() {
         <p>{ME.role} <i>| {ME.study}</i></p>
         <div className="acts">
           <Link className="btn solid" to="/work">Explore my work</Link>
-          <a className="btn" href={ME.resume} target="_blank" rel="noreferrer">Download resume</a>
+          {ME.resume && <a className="btn" href={ME.resume} target="_blank" rel="noreferrer">Download resume</a>}
           <button className="btn replay">Replay</button>
         </div>
       </div>

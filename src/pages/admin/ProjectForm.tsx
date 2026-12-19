@@ -5,7 +5,7 @@ import { getById, listAll, saveProject, uploadImage } from '../../lib/projects'
 import { CATEGORIES, type Project, type Screenshot } from '../../lib/types'
 import { useToast } from './ui'
 
-const EMPTY: Omit<Project, 'id'> = { title: '', slug: '', tagline: '', description: '', problem_statement: '', my_contribution: '', features: [], workflow: [], technologies: [], category: 'AI platform', thumbnail_url: null, screenshots: [], github_url: null, live_demo_url: null, accent_color: '#8FA8FF', featured: false, published: false, display_order: 0 }
+const EMPTY: Omit<Project, 'id'> = { title: '', slug: '', tagline: '', description: '', problem_statement: '', solution: '', architecture: [], deploy_note: '', my_contribution: '', features: [], workflow: [], technologies: [], category: 'AI platform', thumbnail_url: null, screenshots: [], github_url: null, live_demo_url: null, accent_color: '#8FA8FF', featured: false, published: false, display_order: 0 }
 const ACCENTS = ['#8FA8FF', '#A99BEF', '#86C9BB', '#C9CDD8', '#9CC3E6', '#B7A8C9']
 const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60)
 const lines = (s: string) => s.split('\n').map(x => x.trim()).filter(Boolean)
@@ -14,14 +14,14 @@ const okUrl = (s: string) => !s || /^https:\/\/[^\s.]+\.[^\s]+$/.test(s)
 export default function ProjectForm() {
   const { id } = useParams(), nav = useNavigate()
   const [f, setF] = useState<Omit<Project, 'id'> | null>(id ? null : EMPTY)
-  const [feat, setFeat] = useState(''), [flow, setFlow] = useState(''), [tech, setTech] = useState('')
+  const [feat, setFeat] = useState(''), [flow, setFlow] = useState(''), [tech, setTech] = useState(''), [arch, setArch] = useState('')
   const [slugTouched, setSlugTouched] = useState(!!id)
   const [errs, setErrs] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(''), [toast, say] = useToast()
   const thumbIn = useRef<HTMLInputElement>(null), shotIn = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (id) getById(id).then(p => { if (!p) return say('Project not found', true); const { id: _, created_at, updated_at, ...rest } = p; void _; void created_at; void updated_at; setF(rest); setFeat(p.features.join('\n')); setFlow(p.workflow.join('\n')) }).catch(e => say(e.message, true))
+    if (id) getById(id).then(p => { if (!p) return say('Project not found', true); const { id: _, created_at, updated_at, ...rest } = p; void _; void created_at; void updated_at; setF(rest); setFeat(p.features.join('\n')); setFlow(p.workflow.join('\n')); setArch(p.architecture.map(a => `${a.layer}: ${a.detail}`).join('\n')) }).catch(e => say(e.message, true))
     else listAll().then(l => setF(x => x && { ...x, display_order: l.length + 1 })).catch(() => {})
   }, [id])
   if (!f) return <p className="state">Loading…</p>
@@ -56,7 +56,7 @@ export default function ProjectForm() {
     setErrs(e); return !Object.keys(e).length
   }
   const save = async (publish: boolean) => {
-    const data = { ...f, published: publish, features: lines(feat), workflow: lines(flow), github_url: f.github_url || null, live_demo_url: f.live_demo_url || null, title: f.title.trim(), tagline: f.tagline.trim() }
+    const data = { ...f, published: publish, features: lines(feat), workflow: lines(flow), architecture: lines(arch).map(l => { const i = l.indexOf(':'); return i > 0 ? { layer: l.slice(0, i).trim(), detail: l.slice(i + 1).trim() } : { layer: 'Notes', detail: l } }), deploy_note: f.deploy_note.trim(), github_url: f.github_url || null, live_demo_url: f.live_demo_url || null, title: f.title.trim(), tagline: f.tagline.trim() }
     if (!validate(publish)) return say('Fix the highlighted fields first.', true)
     setBusy('Saving…')
     try {
@@ -91,6 +91,8 @@ export default function ProjectForm() {
           <section className="card"><h2>Story</h2>
             <div className="f"><label htmlFor="desc">Description</label><textarea id="desc" maxLength={4000} value={f.description} {...inv('description')} onChange={e => set('description', e.target.value)} />{err('description')}</div>
             <div className="f"><label htmlFor="prob">Problem statement</label><textarea id="prob" maxLength={3000} value={f.problem_statement} onChange={e => set('problem_statement', e.target.value)} /><small>What was wrong before this existed?</small></div>
+            <div className="f"><label htmlFor="sol">The approach</label><textarea id="sol" maxLength={3000} value={f.solution} onChange={e => set('solution', e.target.value)} /><small>How the project solves the problem.</small></div>
+            <div className="f"><label htmlFor="arch">How it's built</label><textarea id="arch" value={arch} onChange={e => setArch(e.target.value)} /><small>One layer per line, like "API: Express with Zod validation".</small></div>
             <div className="f"><label htmlFor="mine">My contribution</label><textarea id="mine" maxLength={3000} value={f.my_contribution} onChange={e => set('my_contribution', e.target.value)} /><small>Your own part: what you built and the decisions you made.</small></div>
             <div className="two">
               <div className="f"><label htmlFor="feat">Main features</label><textarea id="feat" value={feat} onChange={e => setFeat(e.target.value)} /><small>One per line.</small></div>
@@ -121,7 +123,8 @@ export default function ProjectForm() {
           </section>
           <section className="card"><h2>Links</h2>
             <div className="f"><label htmlFor="gh">GitHub URL</label><input id="gh" type="url" placeholder="https://github.com/…" value={f.github_url ?? ''} {...inv('github_url')} onChange={e => set('github_url', e.target.value)} />{err('github_url')}</div>
-            <div className="f"><label htmlFor="demo">Live demo URL</label><input id="demo" type="url" placeholder="https://…" value={f.live_demo_url ?? ''} {...inv('live_demo_url')} onChange={e => set('live_demo_url', e.target.value)} />{err('live_demo_url')}</div>
+            <div className="f"><label htmlFor="demo">Live demo URL</label><input id="demo" type="url" placeholder="https://…" value={f.live_demo_url ?? ''} {...inv('live_demo_url')} onChange={e => set('live_demo_url', e.target.value)} />{err('live_demo_url')}<small>Leave empty if it isn't deployed. Never use a placeholder link.</small></div>
+            <div className="f"><label htmlFor="dn">Deployment note</label><input id="dn" type="text" maxLength={400} value={f.deploy_note} onChange={e => set('deploy_note', e.target.value)} /><small>Optional. Why there's no demo, or what to expect (e.g. "first load takes a minute").</small></div>
           </section>
           <section className="card"><h2>Look</h2>
             <div className="f"><span className="lbl">Accent colour</span><div className="swatches">{ACCENTS.map(c => <button type="button" key={c} aria-label={`Accent ${c}`} aria-pressed={f.accent_color === c} style={{ background: c }} onClick={() => set('accent_color', c)} />)}<input type="color" aria-label="Custom accent colour" value={f.accent_color} onChange={e => set('accent_color', e.target.value)} /></div><small>Used for the glow behind the project card until you upload a thumbnail.</small></div>

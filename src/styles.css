@@ -167,3 +167,20 @@ body:not(.intro-done) .nav.home>*{pointer-events:none}
 .steps li b{color:var(--pa)}
 .feats li::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pa);margin-right:12px;vertical-align:middle}
 .pp .back:hover{color:var(--coral)}
+
+/* project cards: action row */
+.card-row.actions{justify-content:flex-start;gap:8px}
+.cbtn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;color:#dcdcdc;background:rgba(255,255,255,.02);transition:border-color .2s,color .2s}
+.cbtn svg{width:16px;height:16px}
+a.cbtn:hover{border-color:var(--coral);color:#fff}
+.cbtn.live{color:#fff;border-color:color-mix(in srgb,var(--coral) 55%,transparent)}
+.cbtn.live i{width:7px;height:7px;border-radius:50%;background:#7CE3B0;box-shadow:0 0 0 3px rgba(124,227,176,.18)}
+.cbtn.off{color:var(--dim);border-style:dashed;cursor:help}
+.cbtn.more{margin-left:auto;color:var(--coral)}
+/* project page: case study */
+.pp .nodemo{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px dashed var(--line);border-radius:999px;color:var(--dim);font-weight:600}
+.pp .dnote{margin-top:18px;max-width:70ch;color:var(--dim);font-size:15px;line-height:1.55;padding-left:14px;border-left:2px solid var(--pa)}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.arch div{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--panel)}
+.arch h3{font-size:15px;font-weight:700;color:var(--pa);margin-bottom:8px}
+.arch p{font-size:16px;line-height:1.6;color:#d4d4da}
