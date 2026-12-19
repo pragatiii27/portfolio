@@ -1,5 +1,5 @@
 import { useSite } from '../lib/site'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { listPublished } from '../lib/projects'
 import type { Project } from '../lib/types'
@@ -17,9 +17,20 @@ export const Tech = ({ items }: { items: string[] }) => <ul className="tags">{it
 
 /** One project card, used on the home strip and the Work page. */
 export function Card({ p, long = false }: { p: Project; long?: boolean }) {
+  const [peek, setPeek] = useState(false), [ready, setReady] = useState(false), [k, setK] = useState(0.3)
+  const timer = useRef<number>(0)
+  const canPeek = !!p.live_demo_url && typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  const enter = (e: React.MouseEvent<HTMLElement>) => { setK(e.currentTarget.clientWidth / 1280); if (canPeek) timer.current = window.setTimeout(() => setPeek(true), 450) }
+  const leave = () => window.clearTimeout(timer.current)
   return (
     <article className="card-p">
-      <Link to={`/projects/${p.slug}`} className="card-img" aria-label={`Open ${p.title}`} style={{ ['--pa' as string]: p.accent_color }}><ProjectArt p={p} /></Link>
+      <Link to={`/projects/${p.slug}`} className="card-img" aria-label={`Open ${p.title}`} style={{ ['--pa' as string]: p.accent_color }} onMouseEnter={enter} onMouseLeave={leave}>
+        <ProjectArt p={p} />
+        {peek && <span className={`peek${ready ? ' on' : ''}`} aria-hidden="true">
+          <iframe style={{ transform: `scale(${k})` }} src={p.live_demo_url!} title="" tabIndex={-1} loading="lazy" sandbox="allow-scripts allow-same-origin" onLoad={() => setReady(true)} />
+          <b>{ready ? 'Live site' : 'Loading live site…'}</b>
+        </span>}
+      </Link>
       <div className="card-row">
         <h3><Link to={`/projects/${p.slug}`}>{p.title}</Link></h3>
         {p.featured && <span className="flag">Featured</span>}

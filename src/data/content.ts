@@ -41,4 +41,5 @@ export const SKILLS: { group: string; items: string[] }[] = [
   { group: 'AI and machine learning', items: ['LLM evaluation', 'Ollama', 'OpenAI API', 'OpenCV', 'TensorFlow', 'Keras'] },
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL'] },
   { group: 'Tools', items: ['Git', 'Vercel', 'Render', 'Docker', 'Raspberry Pi'] },
+  { group: 'Soft skills', items: ['Communication', 'Teamwork', 'Problem solving', 'Presenting ideas'] },
 ]
