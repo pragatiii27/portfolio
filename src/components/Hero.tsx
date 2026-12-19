@@ -13,7 +13,7 @@ export default function Hero() {
   return (
     <section className="hero" ref={ref} id="home" aria-label="Introduction">
       <div className="hero-veil" aria-label={`Photo of ${ME.short || ME.name}`} role="img">
-        <DitherVeil src="/me-veil.jpg" fit="contain" inkColor="#07070a" paperColor="#e6eaff" rimColor="#a9b8ff" rim={0.35} pattern="floyd" pixelSize={2} revealRadius={170} softness={0.6} />
+        <DitherVeil src="/me-veil.jpg" fit="contain" inkColor="#07070a" paperColor="#e6eaff" rimColor="#a9b8ff" rim={0.35} pattern="floyd" pixelSize={2} brightness={0.14} contrast={1.3} revealRadius={170} softness={0.6} />
       </div>
       <canvas aria-hidden="true" />
       <h1 className="hero-word" aria-hidden="true" />
