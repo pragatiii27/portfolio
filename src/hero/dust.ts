@@ -8,7 +8,7 @@ import gsap from 'gsap'
 export function startHero(root: HTMLElement): () => void {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   const W = root.querySelector<HTMLElement>('.hero-word')!
-  const cv = root.querySelector<HTMLCanvasElement>('canvas')!
+  const cv = root.querySelector<HTMLCanvasElement>(':scope > canvas')!
   const cx = cv.getContext('2d')!
   type P = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; l: number; e: number; rim: boolean }
   let w = 0, h = 0, dpr = 1, N = 0, P: P[] = [], rain = 0, img: ImageData, buf: Uint32Array
