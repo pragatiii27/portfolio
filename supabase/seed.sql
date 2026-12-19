@@ -14,7 +14,7 @@ insert into public.projects (title, slug, tagline, description, problem_statemen
  array['Next.js','React','TypeScript','Supabase','PostgreSQL','Three.js','Zod','Vitest']::text[],
  array['One-tap guest requests with live status','Request classifier with guardrails that routes to the right department','A concierge that won''t make things up','Staff queue sorted by urgency, accept to done in two taps','Manager dashboard: response times, on-time rate, ratings and evidence-backed insights','Row Level Security so each role sees only its own data','The whole hotel drawn in code in 3D, with a 2D fallback']::text[],
  array['Guest asks for something','Request is classified and routed','Ticket appears in the team''s queue','Staff accept and complete it','Guest watches the status, manager sees the metrics']::text[],
- 'AI platform', '/projects/stayiq.webp', 'https://github.com/pragatiii27/StayIQ', null, '#A99BEF', true, true, 2),
+ 'AI platform', '/projects/stayiq.webp', 'https://github.com/pragatiii27/StayIQ', 'https://stay-iq-five.vercel.app', '#A99BEF', true, true, 2),
 ('KrishiSaathi', 'krishisaathi', 'AI-powered crop recommendations for climate-resilient farming.',
  'A web platform that helps farmers choose crops from their soil data and local weather. A suitability scoring model ranks crops, GPT-4o explains the recommendation in plain language, and farmers can use it in English, Hindi or Marathi.',
  'Farmers need to pick crops that suit their soil and a changing climate, often without expert advice in their own language.',

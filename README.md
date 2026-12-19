@@ -1,7 +1,21 @@
 # Pragati Suryawanshi — portfolio
 
-React + Vite + TypeScript site with a 3D-style intro, project pages, and a private `/admin`
-dashboard backed by Supabase (database, sign-in, image storage).
+My personal portfolio site. It opens with a short, reel-style intro: a ball drops, the letters of my name land one by one, and thousands of dust particles settle into my portrait. After that it is a calm, fast site with a page for each section.
+
+## Highlights
+
+- **Particle intro** — about 70,000 particles (22,000 on phones) drawn straight into a pixel buffer on a 2D canvas, so it stays smooth without WebGL. Click, scroll or press a key to skip; it only plays once per visit.
+- **Separate pages** — Home, About, Work, Contact and a detailed page for every project.
+- **Private admin** — `/admin` lets me add, edit, publish, hide, reorder and delete projects and upload screenshots, with no code changes.
+- **Locked-down data** — Supabase Row Level Security: visitors can only read published projects; only accounts in the `admins` table can change anything.
+- **Works without a backend** — if Supabase isn't connected, it shows built-in project data instead.
+- **Accessible** — keyboard focus, reduced-motion support, responsive down to small phones.
+
+## Built with
+
+React 19 · TypeScript · Vite · React Router · GSAP · Supabase (Postgres, Auth, Storage)
+
+## Project structure
 
 ```
 src/
@@ -17,26 +31,28 @@ public/
   resume.pdf    ← add this yourself
 supabase/
   migrations/001_portfolio.sql   tables, security rules, image bucket
-  seed.sql                       your three starting projects
+  seed.sql                       starting projects
 ```
 
-## 1. Run it
+## Setup
+
+### 1. Run it
 
 ```
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Pages: `/`, `/about`, `/work`, `/contact`, `/projects/<slug>`, `/admin`. Without Supabase the site still works and shows the three projects
+Open http://localhost:5173. Pages: `/`, `/about`, `/work`, `/contact`, `/projects/<slug>`, `/admin`. Without Supabase the site still works and shows the projects
 from `src/data/seed.ts`. The admin page asks you to connect Supabase.
 
-## 2. Create the Supabase project
+### 2. Create the Supabase project
 
 1. Go to https://supabase.com, create a free project, and wait for it to start.
 2. **SQL Editor → New query**: paste all of `supabase/migrations/001_portfolio.sql` and run it.
-3. New query again: paste `supabase/seed.sql` and run it. Your three projects are now database rows.
+3. New query again: paste `supabase/seed.sql` and run it. Your projects are now database rows.
 
-## 3. Connect the site
+### 3. Connect the site
 
 1. Supabase → **Project Settings → API**. Copy the Project URL and the `anon` `public` key.
 2. Copy `.env.example` to `.env.local` and paste both values.
@@ -45,7 +61,7 @@ from `src/data/seed.ts`. The admin page asks you to connect Supabase.
 Never put the `service_role` key in this project. The anon key is safe in the browser because the
 database rules below decide what it can do.
 
-## 4. Make yourself the admin
+### 4. Make yourself the admin
 
 1. Supabase → **Authentication → Users → Add user**. Enter your email and a strong password,
    and tick "Auto confirm".
