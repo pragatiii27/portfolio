@@ -189,7 +189,7 @@ const PROJECTS: Draft[] = [
     screenshots: shots('krishisaathi', ['Farm details: location, soil test values, previous crops', 'Farming assistant', 'The same app in Hindi']),
     github_url: 'https://github.com/pragatiii27/KrishiSaathi',
     live_demo_url: 'https://krishisaathi-jbro.onrender.com',
-    deploy_note: 'Hosted on Render\'s free plan, so the first visit can take about a minute while the server wakes up.',
+    deploy_note: 'Hosted on Render\'s free plan, so the first visit can take about a minute. The live site currently has no OpenAI or weather API key set, so it shows built-in fallback answers instead of live AI advice and weather.',
   },
   {
     slug: 'leet2git',
