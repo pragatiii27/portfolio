@@ -5,7 +5,7 @@ import { useToast } from './ui'
 const okUrl = (s: string) => !s || /^https:\/\/[^\s.]+\.[^\s]+$/.test(s)
 const okMail = (s: string) => !s || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)
 
-/** /admin/profile — contact links, resume, bio, studies, skills and achievements. */
+/** /admin/profile — contact links, resume, bio, experience, studies, skills and achievements. */
 export default function ProfileForm() {
   const [s, setS] = useState<Site | null>(null)
   const [skills, setSkills] = useState('')
@@ -20,7 +20,7 @@ export default function ProfileForm() {
   if (!s) return <p className="state">Loading…</p>
 
   const me = (k: keyof Site['me'], v: string) => { setS({ ...s, me: { ...s.me, [k]: v } }); if (errs[k]) setErrs({ ...errs, [k]: '' }) }
-  const list = <K extends 'studies' | 'achievements'>(k: K, v: Site[K]) => setS({ ...s, [k]: v })
+  const list = <K extends 'studies' | 'achievements' | 'experience'>(k: K, v: Site[K]) => setS({ ...s, [k]: v })
 
   const pickPdf = async (files: FileList | null) => {
     if (!files?.length) return
@@ -57,6 +57,7 @@ export default function ProfileForm() {
       skills: skills.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf(':'); return i > 0 ? { group: l.slice(0, i).trim(), items: l.slice(i + 1).split(',').map(x => x.trim()).filter(Boolean) } : { group: l, items: [] } }),
       studies: s.studies.filter(x => x.place || x.what),
       achievements: s.achievements.filter(x => x.title),
+      experience: s.experience.filter(x => x.role || x.org),
       about: { ...s.about, bio: s.about.bio.map(x => x.trim()).filter(Boolean) },
     }
     setBusy('Saving…')
@@ -78,6 +79,28 @@ export default function ProfileForm() {
             {field('line', 'One-line summary')}
             <div className="f"><label htmlFor="bio1">Bio, first paragraph</label><textarea id="bio1" value={s.about.bio[0] ?? ''} onChange={e => setS({ ...s, about: { ...s.about, bio: [e.target.value, s.about.bio[1] ?? ''] } })} /></div>
             <div className="f"><label htmlFor="bio2">Bio, second paragraph</label><textarea id="bio2" value={s.about.bio[1] ?? ''} onChange={e => setS({ ...s, about: { ...s.about, bio: [s.about.bio[0] ?? '', e.target.value] } })} /></div>
+          </section>
+
+          <section className="card"><h2>Experience</h2>
+            {s.experience.length === 0 && <p style={{ color: 'var(--dim)', fontSize: 14 }}>None yet. The section stays hidden on the site until you add one.</p>}
+            {s.experience.map((x, i) => {
+              const up = (k: 'role' | 'org' | 'when' | 'detail', v: string) => list('experience', s.experience.map((y, j) => (j === i ? { ...y, [k]: v } : y)))
+              return (
+                <div key={i} style={{ display: 'grid', gap: 10, paddingBottom: 14, borderBottom: '1px solid var(--line)' }}>
+                  <div className="two">
+                    <div className="f"><label htmlFor={`ex-r-${i}`}>Role</label><input id={`ex-r-${i}`} value={x.role} placeholder="Intern" onChange={e => up('role', e.target.value)} /></div>
+                    <div className="f"><label htmlFor={`ex-o-${i}`}>Company</label><input id={`ex-o-${i}`} value={x.org} placeholder="Hindustan Aeronautics Limited (HAL)" onChange={e => up('org', e.target.value)} /></div>
+                  </div>
+                  <div className="f"><label htmlFor={`ex-w-${i}`}>When</label><input id={`ex-w-${i}`} value={x.when} placeholder="Jun 2026 · 1 month" onChange={e => up('when', e.target.value)} /></div>
+                  <div className="f"><label htmlFor={`ex-d-${i}`}>What you did</label><textarea id={`ex-d-${i}`} value={x.detail} onChange={e => up('detail', e.target.value)} /></div>
+                  <div className="row" style={{ display: 'flex', gap: 8 }}>
+                    <button type="button" className="btn" disabled={!i} onClick={() => { const l = [...s.experience]; [l[i - 1], l[i]] = [l[i], l[i - 1]]; list('experience', l) }}>Move up</button>
+                    <button type="button" className="btn" onClick={() => list('experience', s.experience.filter((_, j) => j !== i))}>Remove</button>
+                  </div>
+                </div>
+              )
+            })}
+            <button type="button" className="btn" onClick={() => list('experience', [...s.experience, { role: '', org: '', when: '', detail: '' }])}>Add experience</button>
           </section>
 
           <section className="card"><h2>Studies</h2>

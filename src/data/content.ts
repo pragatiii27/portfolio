@@ -34,6 +34,10 @@ export const STUDIES = [
 // Add hackathons, awards or certifications here. Leave empty to hide the section.
 export const ACHIEVEMENTS: { title: string; detail: string }[] = []
 
+export const EXPERIENCE: { role: string; org: string; when: string; detail: string }[] = [
+  { role: 'Intern', org: 'Hindustan Aeronautics Limited (HAL)', when: '1 month', detail: 'Internship project: Study of IFS ERP.' },
+]
+
 export const SKILLS: { group: string; items: string[] }[] = [
   { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'React Router', 'Three.js / React Three Fiber', 'GSAP', 'Framer Motion', 'Recharts'] },
   { group: 'Backend', items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'Prisma', 'REST APIs', 'JWT auth', 'Zod'] },

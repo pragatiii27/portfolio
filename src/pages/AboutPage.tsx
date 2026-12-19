@@ -4,9 +4,9 @@ import Page from './Page'
 import { IFile, IGithub, ILinkedin, IMail } from '../components/Icons'
 
 export default function AboutPage() {
-  const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
+  const { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS, experience: EXPERIENCE } = useSite(); void ABOUT; void STUDIES; void ACHIEVEMENTS; void SKILLS
 
-  const parts = [['intro', 'Introduction'], ['studies', 'Studies'], ['skills', 'Technical skills'], ...(ACHIEVEMENTS.length ? [['achievements', 'Achievements']] : []), ['interests', 'Interests']]
+  const parts = [['intro', 'Introduction'], ...(EXPERIENCE.length ? [['experience', 'Experience']] : []), ['studies', 'Studies'], ['skills', 'Technical skills'], ...(ACHIEVEMENTS.length ? [['achievements', 'Achievements']] : []), ['interests', 'Interests']]
   const [at, setAt] = useState('intro')
   useEffect(() => {
     const on = () => { let cur = 'intro'; for (const [id] of parts) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.35) cur = id } setAt(cur) }
@@ -32,6 +32,9 @@ export default function AboutPage() {
             </div>
             {ABOUT.bio.map(t => <p key={t} className="bio">{t}</p>)}
           </section>
+          {EXPERIENCE.length > 0 && <section id="experience" data-r=""><h2>Experience</h2>
+            {EXPERIENCE.map(x => <div className="item" key={x.org + x.role}><div><b>{x.role}{x.org ? ` · ${x.org}` : ''}</b><span>{x.when}</span></div>{x.detail && <p>{x.detail}</p>}</div>)}
+          </section>}
           <section id="studies" data-r=""><h2>Studies</h2>
             {STUDIES.map(s => <div className="item" key={s.what}><div><b>{s.place || s.what}</b><span>{s.when}</span></div><p>{s.what}</p></div>)}
           </section>

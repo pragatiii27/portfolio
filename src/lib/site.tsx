@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { ABOUT, ACHIEVEMENTS, ME, SKILLS, STUDIES } from '../data/content'
+import { ABOUT, ACHIEVEMENTS, EXPERIENCE, ME, SKILLS, STUDIES } from '../data/content'
 import { supabase } from './supabase'
 
 /** Everything on the site that isn't a project. Defaults come from src/data/content.ts;
@@ -9,16 +9,18 @@ export type Site = {
   about: { bio: string[]; facts: [string, string][] }
   studies: { place: string; what: string; when: string }[]
   achievements: { title: string; detail: string }[]
+  experience: { role: string; org: string; when: string; detail: string }[]
   skills: { group: string; items: string[] }[]
 }
 
-export const DEFAULT_SITE: Site = { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, skills: SKILLS }
+export const DEFAULT_SITE: Site = { me: ME, about: ABOUT, studies: STUDIES, achievements: ACHIEVEMENTS, experience: EXPERIENCE, skills: SKILLS }
 
 const merge = (d: Partial<Site> | null | undefined): Site => ({
   me: { ...DEFAULT_SITE.me, ...(d?.me ?? {}) },
   about: { ...DEFAULT_SITE.about, ...(d?.about ?? {}) },
   studies: d?.studies ?? DEFAULT_SITE.studies,
   achievements: d?.achievements ?? DEFAULT_SITE.achievements,
+  experience: d?.experience ?? DEFAULT_SITE.experience,
   skills: d?.skills ?? DEFAULT_SITE.skills,
 })
 
