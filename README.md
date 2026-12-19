@@ -1,5 +1,7 @@
 # Pragati Suryawanshi — portfolio
 
+**Live:** https://pragati-portfolio-pink.vercel.app
+
 My personal portfolio site. It opens with a short, reel-style intro: a ball drops, the letters of my name land one by one, and thousands of dust particles settle into my portrait. After that it is a calm, fast site with a page for each section.
 
 ## Highlights
