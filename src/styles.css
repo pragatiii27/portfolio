@@ -266,6 +266,6 @@ body.cur-view .cur.tail{opacity:0}
 .btn,.hero-social a{transition:background .2s,color .2s,border-color .2s,translate .35s cubic-bezier(.2,.7,.2,1)}
 .copied{position:fixed;z-index:10000;transform:translate(-50%,-100%);padding:6px 12px;border-radius:99px;background:#e6ebff;color:#0b0d18;font-size:13px;font-weight:700;pointer-events:none;animation:copied 1.4s ease forwards}
 @keyframes copied{0%{opacity:0;margin-top:6px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-6px}}
-[data-r="h"]{opacity:1;clip-path:inset(0 0 100% 0);transform:translateY(.4em);transition:clip-path .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-r="h"]{opacity:1;clip-path:inset(0 0 96% 0);transform:translateY(.4em);transition:clip-path .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 [data-r="h"].in{clip-path:inset(-10% -5% -20% -5%);transform:none}
 @media(prefers-reduced-motion:reduce){body::after,.page-fx{animation:none}[data-r="h"]{clip-path:none;transform:none}}
