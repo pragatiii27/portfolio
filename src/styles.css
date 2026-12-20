@@ -248,3 +248,24 @@ a.cbtn:hover{border-color:var(--coral);color:#fff}
 .hero-veil{position:absolute;right:0;top:7%;bottom:0;width:52%;opacity:0;transition:opacity 1.2s .2s;-webkit-mask:linear-gradient(90deg,transparent,#000 22%),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22%) intersect,linear-gradient(#000 80%,transparent)}
 body.intro-done .hero-veil{opacity:1}
 @media(max-width:900px){.hero-veil{left:0;width:auto;bottom:auto;height:58%}}
+
+/* ---------- site feel */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+.page-fx{animation:pagein .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pagein{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#cdd7ff66,#dccffa33 60%,transparent 72%);opacity:0;transition:opacity .3s,width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),background .3s;display:grid;place-items:center}
+.cur.tail{width:calc(22px * var(--f));height:calc(22px * var(--f));background:radial-gradient(circle,#c4ece64d,transparent 70%);opacity:0}
+body.cur-on .cur{opacity:1}body.cur-on .cur.tail{opacity:calc(var(--f) * .9)}
+.cur span{font-size:13px;font-weight:700;color:#0b0d18;opacity:0;transition:opacity .2s}
+body.cur-link .cur:not(.tail){width:44px;height:44px}
+body.cur-view .cur:not(.tail){width:84px;height:84px;background:#e6ebffe6}
+body.cur-view .cur span{opacity:1}
+body.cur-view .cur.tail{opacity:0}
+.btn,.hero-social a{transition:background .2s,color .2s,border-color .2s,translate .35s cubic-bezier(.2,.7,.2,1)}
+.copied{position:fixed;z-index:10000;transform:translate(-50%,-100%);padding:6px 12px;border-radius:99px;background:#e6ebff;color:#0b0d18;font-size:13px;font-weight:700;pointer-events:none;animation:copied 1.4s ease forwards}
+@keyframes copied{0%{opacity:0;margin-top:6px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-6px}}
+[data-r="h"]{opacity:1;clip-path:inset(0 0 100% 0);transform:translateY(.4em);transition:clip-path .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-r="h"].in{clip-path:inset(-10% -5% -20% -5%);transform:none}
+@media(prefers-reduced-motion:reduce){body::after,.page-fx{animation:none}[data-r="h"]{clip-path:none;transform:none}}

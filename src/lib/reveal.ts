@@ -2,7 +2,9 @@
 export function startReveal() {
   if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
-  const scan = () => document.querySelectorAll('[data-r]:not(.in):not([data-ro])').forEach(el => { el.setAttribute('data-ro', ''); io.observe(el) })
+  // headings rise out of a mask line by line (the hero keeps its own intro)
+  const heads = () => location.pathname.startsWith('/admin') || document.querySelectorAll('main h1:not([data-r]), main h2:not([data-r]), .skills-h h2, .sec-top h2').forEach(h => { if (!h.closest('.hero') && !h.hasAttribute('data-ro')) h.setAttribute('data-r', 'h') })
+  const scan = () => { heads(); document.querySelectorAll('[data-r]:not(.in):not([data-ro])').forEach(el => { el.setAttribute('data-ro', ''); io.observe(el) }) }
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true })
   scan()
 }

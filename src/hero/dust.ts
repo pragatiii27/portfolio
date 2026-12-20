@@ -17,7 +17,6 @@ export function startHero(root: HTMLElement): () => void {
   const TINT = [[143, 168, 255], [124, 207, 196], [196, 168, 245]]
   let SP: S[] = []
   const mouse = { x: -9e3, y: -9e3 }
-  const trail: { x: number; y: number }[] = [], TRAIL = [[191, 205, 255], [196, 236, 230], [222, 206, 250]]
   let tl: gsap.core.Timeline | null = null, raf = 0, visible = true, alive = true
 
   const ME = new Image()
@@ -85,14 +84,6 @@ export function startHero(root: HTMLElement): () => void {
       for (let j = 0; j < 4; j++) { const i = ((Y + (j >> 1)) * W2 + X + (j & 1)) * 4; if (d8[i + 3] < a) { d8[i] = r; d8[i + 1] = g; d8[i + 2] = b; d8[i + 3] = a } }
     }
     cx.putImageData(img, 0, 0)
-    // a light coloured dot follows the cursor, leaving a short fading tail
-    if (mouse.x > -1e3) trail.push({ x: mouse.x, y: mouse.y })
-    if (trail.length > 22 || (mouse.x < -1e3 && trail.length)) trail.shift()
-    for (let i = 0; i < trail.length; i++) {
-      const p = trail[i], f = (i + 1) / trail.length, [r, g, b] = TRAIL[(i + Math.floor(t * 2)) % 3]
-      cx.beginPath(); cx.fillStyle = `rgba(${r},${g},${b},${(f * 0.16).toFixed(3)})`
-      cx.arc(p.x * dpr, p.y * dpr, (4 + f * 14) * dpr, 0, 6.2832); cx.fill()
-    }
   }
 
   const done = () => document.body.classList.add('intro-done')
